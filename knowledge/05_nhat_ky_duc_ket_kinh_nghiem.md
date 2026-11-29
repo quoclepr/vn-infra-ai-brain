@@ -59,3 +59,13 @@
 18. Việc/quy trình đã từng làm → **làm luôn, không hỏi lại**; chỉ hỏi khi quyết định không hoàn tác được.
 19. **Tự kiểm tra sản phẩm trước khi báo xong**; lỗi Kỹ sư đã chỉ ra phải sửa và ghi vào nhật ký này để không lặp lại.
 20. Hồ sơ năm cũ **chỉ đọc**; sản phẩm mới lưu sang thư mục năm làm việc mới.
+
+### G. Xuất bộ PDF hồ sơ (bản vẽ + dự toán) — bổ sung 29/11/2026
+21. **Bộ bản vẽ PDF**: thứ tự Bìa ngoài → Bìa trong → (mỗi hạng mục) Bìa lót + các tờ. Bìa lót ghi "HẠNG MỤC k", tên hạng mục và dòng "GỒM nn BẢN VẼ: XX-01 ĐẾN XX-nn". Số hiệu tờ đánh **liên tục, không nhảy số**. Nếu bỏ hoặc gộp tờ thì đánh lại số và sửa theo mọi nơi tham chiếu: thuyết minh, bảng khối lượng, khung tên. Layout cũ không in thì đổi tên tiền tố `ZZ_..._KHONG_IN`, không xóa.
+22. **Bìa phải khớp thuyết minh**: chủ đầu tư, đơn vị thiết kế, địa điểm theo địa giới hành chính mới, tháng/năm lập hồ sơ. Sửa trên bản sao, backup file bìa trước khi sửa.
+23. **Plot hàng loạt từ AutoCAD**: dùng `vla-PlotToFile` theo page setup sẵn có của từng layout, `BACKGROUNDPLOT 0`. Chuyển bản vẽ bằng `vla-Activate` theo tên document, **không click tab** (lỗi "Key not found"). Khổ A3 dùng `ISO_full_bleed_A3`, `monochrome.ctb`. Plot xong kiểm tra ảnh thu nhỏ mọi trang: không trang trắng/đen, không chồng chữ.
+24. **AutoLISP + MTEXT font VNI**: trong chuỗi LISP dấu `\` phải viết `\\` (`{\\fVNI-...;`), viết đơn `\f` sẽ mất mã font và hiện chữ thô. `ssget "_W"` hỏng khi vùng ngoài màn hình → dùng `ssget "_X"` + lọc bounding box.
+25. **Bộ PDF dự toán chỉ dùng Excel, không mở CAD.** Macro VBA đọc danh sách việc `mã|file|sheet|P/L[|1]`, mở file **chỉ đọc**, rồi đặt PageSetup: A4 (`PaperSize=9`), lề T2 / P1 / T,D 1,5 cm, căn giữa ngang, `FitToPagesWide=1`. Riêng TMĐT và THKP thêm `FitToPagesTall=1` để khối chữ ký không rơi sang trang riêng. Không thêm footer đè số trang có sẵn. Xuất bằng `ExportAsFixedFormat`.
+26. **Thứ tự bộ PDF tổng mức – dự toán**: TMĐT → Phần I Dự toán (mỗi hạng mục: THKP → Dự toán → Phân tích vật tư → Giá trị vật tư; gồm cả khảo sát và đảm bảo ATGT) → Phần II Khối lượng → Phần III Cước vận chuyển. Gộp bằng `pypdf`, tạo bookmark theo phần/hạng mục. Kiểm tra mọi trang đúng A4 và TMĐT khớp số khống chế.
+27. **Điều khiển Excel qua computer use**: nếu Alt+F11 bị chặn thì vào Developer → Visual Basic → File > Import File. Chạy macro trong cửa sổ Immediate, phím Return bấm riêng. Import trùng module gây lỗi "ambiguous name" → gọi `Module.Macro`. Gõ phím xong chụp màn hình kiểm tra, tránh gõ nhầm vào ô bảng tính.
+28. **Kiểm tra chéo hình học**: độ dốc mái taluy trên bình đồ phải khớp trắc ngang điển hình và thuyết minh (vd đào 1:1, đắp 1:1,5). Lệch phải báo Kỹ sư trước khi xuất.
