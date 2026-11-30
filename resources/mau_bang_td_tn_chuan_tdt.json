@@ -1,0 +1,115 @@
+{
+  "template_name": "MAU_BANG_TD_TN_CHUAN_TDT_VN_INFRA_v1.1",
+  "saved_at": "2026-11-30",
+  "standards": [
+    "TCVN 4054:2005",
+    "TCVN 5571:2012",
+    "TCVN 7285:2003",
+    "TCVN 8-24:2002",
+    "TDT VNRoad 9.1 (road.dntd, ini.dntn, tntn.ini, ini.dtktn, DauCo.dwg)"
+  ],
+  "linetypes": {
+    "TDT_DASHED": {
+      "description": "Dashed __ __ __ (metric 2.0mm dash / 1.2mm gap, PLINEGEN=1)",
+      "dash_mm": 2.0,
+      "gap_mm": 1.2,
+      "applied_layers": ["TDT_TN_XANH", "TDT_LUOI_DONG", "TDT_DONG_TK"]
+    },
+    "Continuous": {
+      "applied_layers": [
+        "TDT_KHUNG_BANG",
+        "TDT_DUONG_DO",
+        "TDT_KHUON_DO",
+        "TDT_AO_DUONG",
+        "Le GC",
+        "Le KGC",
+        "entdauco",
+        "MSSTracNgang",
+        "TDT_BANG_KL"
+      ]
+    }
+  },
+  "layers": {
+    "TDT_KHUNG_BANG": {"aci": 3, "lw": 20, "ltype": "Continuous", "role": "Khung bảng & vạch chia ô khoảng cách"},
+    "TDT_LUOI_DONG": {"aci": 8, "lw": 13, "ltype": "TDT_DASHED", "role": "Đường dóng tự nhiên (từ đỉnh bảng lên đúng đường TN)"},
+    "TDT_DONG_TK": {"aci": 42, "lw": 13, "ltype": "TDT_DASHED", "role": "Đường dóng thiết kế (từ đỉnh bảng lên đúng từng đỉnh gãy TK)"},
+    "TDT_TN_XANH": {"aci": 3, "lw": 25, "ltype": "TDT_DASHED", "role": "Đường mặt đất tự nhiên nét đứt"},
+    "TDT_DUONG_DO": {"aci": 1, "lw": 50, "ltype": "Continuous", "role": "Đường đỏ trắc dọc & tim tuyến bình đồ"},
+    "TDT_KHUON_DO": {"aci": 1, "lw": 35, "ltype": "Continuous", "role": "Đường thiết kế mặt cắt ngang (mặt đường + rãnh + taluy)"},
+    "TDT_AO_DUONG": {"aci": 2, "lw": 20, "ltype": "Continuous", "role": "Kết cấu áo đường mềm nhiều lớp"},
+    "Le GC": {"aci": 4, "lw": 35, "ltype": "Continuous", "role": "Lề gia cố (dốc theo mặt/siêu cao)"},
+    "Le KGC": {"aci": 30, "lw": 35, "ltype": "Continuous", "role": "Lề đất không gia cố (K98)"},
+    "entdauco": {"aci": 3, "lw": 22, "ltype": "Continuous", "role": "Đầu cờ TDT chuẩn DauCo.dwg + 3 dòng nhãn Tuyến/Cọc/Lý trình"},
+    "MSSTracNgang": {"aci": 3, "lw": 18, "ltype": "Continuous", "role": "Nhãn MSS: xx.xx đặt ngay trên góc trái đầu bảng TN"},
+    "TS_CONG_TN": {"aci": 3, "lw": 18, "ltype": "Continuous", "role": "Thông số cong & siêu cao/mở rộng (R, it1, ip1, w1 + cung ARC)"},
+    "TDT_SIEUCAO_TXT": {"aci": 4, "lw": 18, "ltype": "Continuous", "role": "Thông số siêu cao & mở rộng (iT, iP, Et, Ep, R, k) cho bản vẽ dàn A3"}
+  },
+  "trac_doc_road_dntd": {
+    "header_width_mm": 40.0,
+    "datum_flush_to_table_top": true,
+    "ruler_flush_left_of_plot": true,
+    "rows": [
+      {"idx": 0, "title": "Độ dốc thiết kế", "height_mm": 8.0, "vertical_dividers": "vpi_only"},
+      {"idx": 1, "title": "Cao độ thiết kế", "height_mm": 11.0, "vertical_dividers": "none", "text_rot_deg": 90},
+      {"idx": 2, "title": "Cao độ tự nhiên", "height_mm": 11.0, "vertical_dividers": "none", "text_rot_deg": 90},
+      {"idx": 3, "title": "Khoảng cách lẻ", "height_mm": 7.5, "vertical_dividers": "every_stake", "text_rot_deg": 0},
+      {"idx": 4, "title": "Lý trình cọc", "height_mm": 11.5, "vertical_dividers": "none", "text_rot_deg": 90},
+      {"idx": 5, "title": "Tên cọc", "height_mm": 9.0, "vertical_dividers": "none", "text_rot_deg": 90},
+      {"idx": 6, "title": "Lý trình", "height_mm": 7.0, "vertical_dividers": "hectometer_100m", "text_rot_deg": 0},
+      {"idx": 7, "title": "Sơ họa tuyến", "height_mm": 9.0, "vertical_dividers": "none"}
+    ]
+  },
+  "trac_ngang_ini_dntn_a3": {
+    "grid_per_a3": "3x2",
+    "scale": "1/200",
+    "header_on_both_columns": true,
+    "header_width_mm": 32.0,
+    "plot_width_mm": 150.0,
+    "vertical_ruler_on_tn": false,
+    "mss_label_above_header_left": true,
+    "dau_co_style": "TDT_DauCo_dwg_crossed_double_pennant",
+    "stake_naming": "KM0=1, 2..5, H1=6, ..., TD1/P1/TC1, CT",
+    "rows": [
+      {"idx": 0, "title": "Cao độ thiết kế", "height_mm": 6.5, "vertical_dividers": "none", "text_rot_deg": 90},
+      {"idx": 1, "title": "Khoảng cách lẻ TK", "height_mm": 6.5, "vertical_dividers": "every_design_vertex", "narrow_cell_auto_rotate_90_below_mm": 4.0},
+      {"idx": 2, "title": "Cao độ tự nhiên", "height_mm": 6.5, "vertical_dividers": "none", "text_rot_deg": 90},
+      {"idx": 3, "title": "Khoảng cách mia", "height_mm": 6.5, "vertical_dividers": "every_survey_point", "text_rot_deg": 0}
+    ]
+  },
+  "trac_ngang_native_1000x1000_tdt2024": {
+    "units": "1 CAD unit = 1 m",
+    "dntn_params": {
+      "text_height": 0.4,
+      "row_height": 2.2,
+      "Trai": 1,
+      "MSSTN": 1,
+      "RongThuoc": 0.25,
+      "DonviThuoc": 1.0,
+      "TyleDauCo": 0.25,
+      "DaiRau": 0.5,
+      "CaochuDaubang": 0.4,
+      "CaochuThuocTyle": 0.4,
+      "CaochuDauco": 0.4,
+      "KHCDB": 0.6
+    },
+    "tn_dialog_params": {
+      "TileX": 1000,
+      "TileY": 1000,
+      "KCachDauCo": 5.5,
+      "Sohang": 3,
+      "Socot": 3,
+      "CachHang": 12.0,
+      "CachCot": 10.0,
+      "KCachNhom": 20.0,
+      "LaySangTrai": 12.0,
+      "LaySangPhai": 12.0
+    },
+    "daodap_3pass_params": {
+      "CaoChu": 0.4,
+      "LeftX": 3.5,
+      "RightX": 1.5,
+      "Y_rows": [1.2, 1.9, 2.6],
+      "DienGiaTri0": true
+    }
+  }
+}

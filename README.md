@@ -1,4 +1,4 @@
-# 🧠 VN-INFRA AI Shared Brain (`v2.4 · 2026`)
+# 🧠 VN-INFRA AI Shared Brain (`v2.5 · 2026`)
 
 > **Bộ não dùng chung tối giản trên GitHub** cho **Claude**, **ChatGPT**, **Gemini** và **Antigravity**.  
 > Chỉnh sửa trực tiếp từng file Markdown trên GitHub — **một nguồn sự thật duy nhất (`BRAIN.md`)**, không cần build phức tạp.
@@ -14,8 +14,9 @@ vn-infra-ai-brain/
 ├── GEMINI.md               ← Điểm nạp tự động cho Antigravity / Gemini CLI
 ├── AGENTS.md               ← Điểm nạp chuẩn mở cho ChatGPT Codex / Multi-Agent
 ├── prompts/
-│   ├── AI1_THUC_THI.md     ← System Prompt AI 1 (Thực thi — tối ưu < 5.000 ký tự)
-│   └── AI2_QA_AUDITOR.md   ← System Prompt AI 2 (QA Auditor độc lập 5 lớp)
+│   ├── AI1_THUC_THI.md               ← System Prompt AI 1 (Thực thi — tối ưu < 5.000 ký tự)
+│   ├── AI2_QA_AUDITOR.md             ← System Prompt AI 2 (QA Auditor độc lập 5 lớp)
+│   └── HANDOFF_VA_PHIEN_LAM_VIEC.md  ← Mở phiên, phiếu kiểm tra độc lập 2 phần & bàn giao đa AI
 ├── knowledge/
 │   ├── 01_phap_ly_tieu_chuan_thiet_ke_duong.md
 │   ├── 02_tdt_autocad_ban_ve_tcvn.md
@@ -23,13 +24,20 @@ vn-infra-ai-brain/
 │   ├── 04_quy_trinh_van_hanh_bo_nao.md
 │   └── 05_nhat_ky_duc_ket_kinh_nghiem.md
 ├── scripts/
-│   ├── audit_boq_excel.py  ← Kiểm toán tự động công thức & bẫy Excel BOQ/Dự toán
+│   ├── audit_boq_excel.py            ← Kiểm toán tự động công thức & bẫy Excel BOQ/Dự toán
+│   ├── auto_audit_heal_alignment.py  ← Cổng kiểm toán 6 lớp tuyến đường & đồng bộ BOQ/pháp lý 2026
+│   ├── curve_radius_auto_heal.py     ← Engine tự kiểm & tự nâng bán kính cong nằm/đứng TCVN
 │   ├── init_project_brain.py
 │   ├── mca_scoring.py
 │   └── snapshot_project.py
 ├── resources/
-│   └── GEMINI_template.md  ← Mẫu được script khởi tạo dự án sử dụng
+│   ├── GEMINI_template.md                            ← Mẫu bộ não dự án chuẩn
+│   ├── checklist_thiet_ke_gt.md                      ← Checklist rà soát 6 nhóm hồ sơ thiết kế HTGT
+│   ├── mau_bang_td_tn_chuan_tdt.json                 ← Chuẩn bảng TD/TN, layer & thông số TN 1000/1000
+│   ├── mau_du_toan_bacnam_va_tm_bcktkt_2026.json     ← Chuẩn Dự toán Bắc Nam 10 sheet & BCKTKT 2026
+│   └── thu_vien_tdt_chuan_2026.json                  ← Danh mục thư viện TDT 2022/2024 & 15 layer KTALL
 ├── tests/
+│   ├── test_engineering_tools.py
 │   └── test_project_data_safety.py
 └── projects/
     ├── README.md           ← Bảng theo dõi các dự án (chỉ lưu Markdown phi mật)
@@ -45,11 +53,15 @@ vn-infra-ai-brain/
 - **Bộ não lõi (`BRAIN.md`):** `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/BRAIN.md`
 - **Prompt AI 1 (Thực thi):** `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/prompts/AI1_THUC_THI.md`
 - **Prompt AI 2 (QA Auditor):** `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/prompts/AI2_QA_AUDITOR.md`
+- **Mở phiên & Bàn giao đa AI:** `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/prompts/HANDOFF_VA_PHIEN_LAM_VIEC.md`
 - **KB #1 Pháp lý & Thiết kế đường:** `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/knowledge/01_phap_ly_tieu_chuan_thiet_ke_duong.md`
 - **KB #2 TDT AutoCAD & Bản vẽ TCVN:** `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/knowledge/02_tdt_autocad_ban_ve_tcvn.md`
 - **KB #3 Thẩm tra, Dự toán & Quy hoạch:** `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/knowledge/03_tham_tra_du_toan_quy_hoach.md`
 - **KB #4 Quy trình vận hành & Bộ não dự án:** `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/knowledge/04_quy_trinh_van_hanh_bo_nao.md`
 - **KB #5 Nhật ký đúc kết thực chiến:** `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/knowledge/05_nhat_ky_duc_ket_kinh_nghiem.md`
+- **Checklist Thiết kế HTGT:** `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/resources/checklist_thiet_ke_gt.md`
+- **Chuẩn Dự toán Bắc Nam & BCKTKT 2026 (JSON):** `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/resources/mau_du_toan_bacnam_va_tm_bcktkt_2026.json`
+- **Chuẩn Bảng TD/TN & Thư viện TDT 2026 (JSON):** `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/resources/mau_bang_td_tn_chuan_tdt.json` & `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/resources/thu_vien_tdt_chuan_2026.json`
 
 ---
 

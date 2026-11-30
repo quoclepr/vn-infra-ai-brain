@@ -1,0 +1,110 @@
+{
+  "catalog_version": "VN-INFRA-TDT-LIBRARY-2026-v2.5",
+  "verified_date": "2026-11-30",
+  "install_root_readonly": "<TDT_INSTALL_ROOT>",
+  "portable_upgrade_root_readonly": "<TDT_ROOT>",
+  "startup_priority_dir": "<TDT_ROOT>\\STARTUP",
+  "native_modules_and_menus": {
+    "menugroups": ["KSVN", "VNROAD", "SANNEN", "KVN", "DCCT", "TDT3D", "RM"],
+    "helper_lisps": [
+      "<TDT_ROOT>\\VACHSON41.lsp (VSDONVI, VS41-VS44, VS61-62, VS73-78, VS92, VSHELP)",
+      "<TDT_ROOT>\\TKDAUTO_KIEMTRA.lsp (KTTHAMSO, KTDOC, KTBTH, KTBUOC, KLSON, KTALL, KTHELP)",
+      "<TDT_ROOT>\\TDT2024_LENH_BU.lsp",
+      "<TDT_ROOT>\\CATALOG_VACH_QCVN41.lsp"
+    ]
+  },
+  "program_files_libraries": {
+    "design_standards_tctk": [
+      "Data\\4054-2005.tctk",
+      "Data\\10380-2014.tctk",
+      "Data\\2007.tctk",
+      "Data\\DCT.tctk"
+    ],
+    "native_blocks_data": [
+      "Data\\DauCo.dwg (Cờ đầu cọc đôi chéo TDT)",
+      "Data\\KhungIn.dwg (Khung in chuẩn TDT)",
+      "Data\\KyhieuCong.dwg & Data\\CongHop.dwg (Cống tròn & Cống hộp)",
+      "Data\\Hoga.dwg & Data\\BangHoGa.dwg (Hố ga thoát nước)",
+      "Data\\GPMB.dwg, KyhieuGPMB.dwg, LOGIOI.dwg, KyhieuLOGIOI.dwg (GPMB & Lộ giới)",
+      "Data\\Left.dwg & Data\\Right.dwg (Mũi tên độ dốc trái/phải)",
+      "Data\\RMTable.dwg & Data\\Bien bao\\CocTreoBien.dwg (Bảng thống kê ATGT & Cột treo biển)",
+      "Data\\Diem.dwg, BlockPhanLop.dwg, CocatTN.dwg, KeTrai.dwg, KePhai.dwg"
+    ],
+    "traffic_signs_qcvn41_2024": {
+      "xml": "Data\\Bien bao\\Bienbao.xml (419 biển chuẩn QCVN 41:2024/BGTVT)",
+      "block_bundle": "Data\\Bien bao\\bienbao.set (5 nhóm: CAM, NGUYHIEM, HIEULENH, CHIDAN, PHU)",
+      "catalog_dwg": "<TDT_ROOT>\\TAI_LIEU\\CATALOG_BIEN_BAO_VACH_SON_QCVN41_2024.dwg"
+    },
+    "culvert_and_canal_cttk": "CTTK\\ (87 block DWG cầu/cống/bậc nước + Bangma.txt)",
+    "grid_and_talus_blocks": "Blocks\\ (11 block DWG san nền & taluy)",
+    "topo_symbols_by_scale": "Data\\Symbols\\ (500, 1000, 2000, 5000)",
+    "hatches_and_linetypes": [
+      "Root *.pat (địa chất & vật liệu: DADAMMANH.pat, DATNHANTAO.pat, CATNEW.pat, CUOI_KET.pat...)",
+      "Data\\Ltype\\HLinetype.lin + HLinetype.shx",
+      "Data\\Hatch.txt, Data\\Linetype.txt, Data\\Symbol.txt, Data\\MaDiaVat.txt"
+    ]
+  },
+  "a3_calibrated_templates": {
+    "trac_doc_dntd": {
+      "source": "<TDT_ROOT>\\TDT\\Data\\A3_VIETCAD.dntd (= road.dntd)",
+      "RongDaubang": 40.0,
+      "RongThuoc": 1.0,
+      "CaochuDaubang": 2.0,
+      "CaochuThuocTyle": 2.0,
+      "rows": [
+        {"title": "Độ dốc thiết kế", "height": 8.0, "aci": 2},
+        {"title": "Cao độ thiết kế", "height": 12.0, "aci": 2},
+        {"title": "Cao độ tự nhiên", "height": 12.0, "aci": 3},
+        {"title": "Khoảng cách lẻ", "height": 8.0, "aci": 3},
+        {"title": "Khoảng cách cộng dồn", "height": 12.0, "aci": 3},
+        {"title": "Tên cọc", "height": 10.0, "aci": 5},
+        {"title": "Lý trình", "height": 8.0, "aci": 5},
+        {"title": "Sơ họa tuyến", "height": 10.0, "aci": 1}
+      ]
+    },
+    "trac_ngang_dntn_100": {
+      "source": "<TDT_ROOT>\\TDT\\Data\\A3_VIETCAD.dntn (= ini.dntn)",
+      "RongThuoc": 2.0,
+      "TyleDauCo": 0.5,
+      "DaiRau": 2.0,
+      "CaochuDaubang": 2.5,
+      "tntn_ini": {"TileX": 100, "TileY": 100, "LaySangTrai": 12, "LaySangPhai": 12, "Sohang": 3, "Socot": 3},
+      "rows": [
+        {"title": "Cao độ thiết kế", "height": 7.0, "aci": 2},
+        {"title": "Khoảng cách lẻ thiết kế", "height": 7.0, "aci": 2},
+        {"title": "Cao độ tự nhiên", "height": 7.0, "aci": 3},
+        {"title": "Khoảng cách mia", "height": 7.0, "aci": 3}
+      ]
+    },
+    "pavement_lib": {
+      "source": "<TDT_ROOT>\\CAU_HINH_MAU\\PavementNew.lib",
+      "khuon_1_btn": [
+        {"layer": "BTNC12.5", "h_m": 0.05, "aci": 4},
+        {"layer": "BTNC19", "h_m": 0.07, "aci": 6},
+        {"layer": "CPDD1", "h_m": 0.18, "aci": 2},
+        {"layer": "CPDD2", "h_m": 0.32, "aci": 5}
+      ],
+      "khuon_6_lgc": [
+        {"layer": "Atphan2", "h_m": 0.16, "aci": 8},
+        {"layer": "Base", "h_m": 0.10, "aci": 8}
+      ]
+    },
+    "ktall_required_native_layers": {
+      "TUYEN": "Tim tuyến bình đồ VN-2000",
+      "plinetdtn": "Đường tự nhiên trắc dọc (1 đối tượng toàn tuyến)",
+      "tracdocthietke": "Đường đỏ trắc dọc trong khung cao độ (LWPOLYLINE/LINE)",
+      "entkhieult": "Text số thước cao độ trắc dọc (tuyến tính theo Y -> KTDOC)",
+      "enttdtunhien": "Text số lý trình xoay 90° trên trắc dọc (tuyến tính theo X -> KTDOC)",
+      "plinetntn": "Đường tự nhiên từng trắc ngang (= N cọc)",
+      "MSSTracNgang": "Nhãn mức so sánh từng trắc ngang (= N cọc)",
+      "Mat duong 1 Trai": "Mặt đường trái từng trắc ngang (= N cọc)",
+      "Mat duong 1 Phai": "Mặt đường phải từng trắc ngang (= N cọc)",
+      "Le GC": "Lề gia cố (Cyan ACI 4)",
+      "Le KGC": "Lề không gia cố (Cam ACI 30)",
+      "entdauco": "Đầu cờ DauCo.dwg chuẩn TDT",
+      "diendientich": "Text giá trị diện tích + đơn vị 'm2' (= M x N cọc)",
+      "BangTongHop": "ACAD_TABLE bảng tổng hợp khối lượng BTH (Rows = 2*N + 2, Cols = 2 + 3*M -> KTBTH)",
+      "VS_*": "Vạch sơn QCVN 41:2024 (HATCH hoặc LWPOLYLINE có ConstantWidth > 0 -> KLSON)"
+    }
+  }
+}

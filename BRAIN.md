@@ -1,4 +1,4 @@
-# BỘ NÃO DÙNG CHUNG ĐA AI — VN-INFRA-CONSULTING (v2.4 · 2026)
+# BỘ NÃO DÙNG CHUNG ĐA AI — VN-INFRA-CONSULTING (v2.5 · 2026)
 
 > **Nguồn sự thật duy nhất (Single Source of Truth)** dùng chung cho **Claude, ChatGPT, Gemini và Antigravity**.  
 > Khi chỉnh sửa trực tiếp file này trên GitHub, toàn bộ các AI đọc repo sẽ đồng bộ ngay lập tức.
@@ -81,10 +81,13 @@ Luôn kết thúc mỗi bước chuyên môn chính bằng **3 dòng bàn giao**
 | :--- | :--- |
 | [prompts/AI1_THUC_THI.md](prompts/AI1_THUC_THI.md) | System Prompt chuẩn cho AI 1 (Thực thi) |
 | [prompts/AI2_QA_AUDITOR.md](prompts/AI2_QA_AUDITOR.md) | System Prompt chuẩn cho AI 2 (QA Auditor 5 lớp) |
+| [prompts/HANDOFF_VA_PHIEN_LAM_VIEC.md](prompts/HANDOFF_VA_PHIEN_LAM_VIEC.md) | Lệnh mở phiên, phiếu kiểm tra độc lập 2 phần (chống chép AI 1) & mẫu bàn giao đa AI |
 | [knowledge/01_phap_ly_tieu_chuan_thiet_ke_duong.md](knowledge/01_phap_ly_tieu_chuan_thiet_ke_duong.md) | Pháp lý, TCVN/QCVN, Hình học, Thủy văn, Áo đường |
-| [knowledge/02_tdt_autocad_ban_ve_tcvn.md](knowledge/02_tdt_autocad_ban_ve_tcvn.md) | TDT VNRoad CAD 2024, AutoLISP, `KTALL`, Quy cách bản vẽ TCVN |
+| [knowledge/02_tdt_autocad_ban_ve_tcvn.md](knowledge/02_tdt_autocad_ban_ve_tcvn.md) | TDT VNRoad CAD 2024, TN `1000/1000`, QCVN 41:2024, `KTALL`, QA hình thức & TCVN |
 | [knowledge/03_tham_tra_du_toan_quy_hoach.md](knowledge/03_tham_tra_du_toan_quy_hoach.md) | Thẩm tra (mẫu đơn vị thẩm tra), Dự toán MATY/Bắc Nam, Quy hoạch MCA |
 | [knowledge/04_quy_trinh_van_hanh_bo_nao.md](knowledge/04_quy_trinh_van_hanh_bo_nao.md) | Quy trình 4 bước, quản lý phiên, mẫu bộ não dự án & an toàn dữ liệu |
-| [knowledge/05_nhat_ky_duc_ket_kinh_nghiem.md](knowledge/05_nhat_ky_duc_ket_kinh_nghiem.md) | Nhật ký bài học thực chiến đa AI (`v1.1 → v2.4`) |
-| [scripts/](scripts/) | 4 script Python kiểm toán BOQ, chấm điểm MCA, khởi tạo bộ não & sao lưu |
+| [knowledge/05_nhat_ky_duc_ket_kinh_nghiem.md](knowledge/05_nhat_ky_duc_ket_kinh_nghiem.md) | Nhật ký bài học thực chiến đa AI (`v1.1 → v2.5`) & 33 quy tắc từ bộ nhớ làm việc |
+| [resources/](resources/) | Mẫu chuẩn JSON Bắc Nam/BCKTKT 2026, bộ mẫu bảng & thư viện TDT 2026, checklist thiết kế GT & `GEMINI_template.md` |
+| [scripts/](scripts/) | 6 script Python: kiểm toán BOQ, tự sửa bán kính cong, kiểm toán 6 lớp tuyến/BOQ, MCA, khởi tạo bộ não & sao lưu |
+| [tests/](tests/) | Bộ kiểm thử hồi quy (`unittest`): bảo vệ bí mật dữ liệu & tự sửa/kiểm toán kỹ thuật |
 | [projects/](projects/) | Khung theo dõi dự án chuẩn *(chỉ lưu Markdown phi mật — xem quy tắc bảo mật)* |

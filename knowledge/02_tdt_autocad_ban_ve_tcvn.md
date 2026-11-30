@@ -105,6 +105,48 @@
 
 ---
 
+## 6. Bảng Tra Nhanh Biển Báo & Vạch Sơn `QCVN 41:2024/BGTVT` Trên TDT + `VACHSON41.lsp`
+
+### 6.1. Cập nhật mã biển báo `QCVN 41:2024/BGTVT` (`Bienbao.xml` + `bienbao.set`)
+- **Đổi mã từ 41:2019 → 41:2024:** `P.127d-1 → DP.127a`, `P.127d-2 → DP.127b`, `W.211a → W.211`, `W.239 → W.239a`, `R.301H → R.301G`, `R.301I → R.301H`.
+- **Bỏ:** `P.122`, `W.211b`.
+- **Bổ sung mới:** `DP.127C`, `W.239B`, `R.403G/H/K`, `R.404G/H/K`, `S.510A`, `S.510B`. *(Lưu ý: `P.103b/c` của TDT đúng theo bản PDF chính thức; luôn đối chiếu Phụ lục B–E `QCVN 41:2024/BGTVT` khi kiểm mã/tên biển).*
+
+### 6.2. Quy cách vạch sơn `QCVN 41:2024` (Phụ lục G) & Lệnh bổ sung `VACHSON41.lsp`
+| Nhóm vạch | Quy cách chuẩn `QCVN 41:2024` | Lệnh thực hiện |
+| :--- | :--- | :--- |
+| **1.1 / 1.2 / 1.3** | Vàng đứt `15 cm` (`L1 1–3 m, L2 2–6 m`, tỷ lệ `1:2`) • Vàng liền `15 cm` • Đôi vàng liền khe `15–20 cm` | Lệnh TDT (`RM`) |
+| **1.4 / 1.5** | Đôi vàng (`1 liền + 1 đứt 1:2`, khe `15–20 cm`) • Đôi vàng đứt (`L1 1–2 m, L2 3–6 m`, `1:3`) | Lệnh TDT (`RM`) |
+| **2.1 / 2.2 / 2.3 / 2.4** | Trắng đứt `15 cm` (`1:3`) • Trắng liền `15 cm` • Trắng `30 cm` (làn riêng/ưu tiên) • Đôi `2.1 + 2.2` | Lệnh TDT (`RM`) |
+| **3.1a / 3.1b / 3.2 / 3.3 / 3.4** | Mép liền `15–20 cm` / đứt `0,6/0,6 m` • `30 cm` (`45 cm` cao tốc) • Chuyển làn `3:1` dài `50–100 m` | Lệnh TDT (`RM`) |
+| **5.1 / 5.2 / 5.3 / 7.1 / 7.2** | Dẫn hướng `15 cm` (`1:1`) • Vạch dừng `7.1` trắng liền `20/30/40 cm` • Nhường đường `7.2` tam giác `50×70 cm` | Lệnh TDT (`RM`) |
+| **4.1 / 4.2 / 4.3 / 4.4** | Kênh hóa gạch chéo (`VS41`), chữ V (`VS42`), vành khuyên (`VS43`), mắt võng vàng (`VS44`) | **`VACHSON41.lsp`** |
+| **6.1 / 6.2 / 7.5** | Cấm đỗ vàng đứt (`VS61`), cấm dừng đỗ vàng liền (`VS62`), cấm xe thô sơ (`VS75`) | **`VACHSON41.lsp`** |
+| **7.3 / 7.4 / 7.6 / 7.7 / 7.8 / 9.2** | Đi bộ `40/45 cm` cách `60 cm` rộng `≥3 m` (`VS73`), xe đạp (`VS74`), hình thoi (`VS76`), đường sắt (`VS77`), chữ V khoảng cách (`VS78`), xe buýt chữ M vàng (`VS92`) | **`VACHSON41.lsp`** |
+
+- **Lưu ý chạy `VACHSON41.lsp`:** Luôn chạy **`VSDONVI`** đầu tiên (`1` = mét, `1000` = mm); layer đầu ra dạng `VS_<mã>_...` (trắng ACI `7`, vàng ACI `2`); chạy `KLSON` (trong `KTALL`) để đo diện tích sơn `m²` trực tiếp từ layer `VS_*`. Các vạch chỉ có kích thước trên hình vẽ quy chuẩn (`9.1`, `9.3`, `9.4`, `7.2` mẫu 1) ghi chú rõ *"minh họa – tra Hình G.xx"*.
+
+---
+
+## 7. Quy Trình 6 Bước Sửa Lỗi Tuyến TDT Từ Báo Cáo `KTALL` Về `0` Lỗi & An Toàn MCP
+
+### 7.1. Quy tắc vận hành an toàn khi điều khiển AutoCAD 2024 qua MCP / GUI
+1. **Tắt Unikey sang chế độ `E`** trước khi gõ lệnh CAD (Unikey `V` biến `DD → Đ`, `DAODAP → ĐAOAP`).
+2. **Không gọi MCP `execute_lisp` khi hộp thoại modal TDT đang mở** (dễ kích ESC hủy lệnh hoặc timeout); không nạp `.arx` qua MCP (nguy cơ crash `c0000027`).
+3. **Không gõ lệnh `_SAVEAS` trực tiếp qua dòng lệnh** — dùng `cad_save_drawing` hoặc `(vla-SaveAs doc "...")`; khi xử lý DWG không cần mở trên màn hình có thể dùng `ObjectDBX.AxDbDocument.24`.
+4. **Dữ liệu trả về từ LISP:** Chuỗi dài, chứa ký tự xuống dòng hoặc TCVN3 làm hỏng JSON IPC → luôn ghi ra `C:/temp/*.txt` rồi đọc lại bằng Python (`decode('latin1')` với TCVN3); kiểm hàm LISP bằng `(if c:TEN 1 0)` (AutoLISP không có `fboundp`).
+5. **Tạo địa hình & phát sinh cọc mới (khi bản vẽ mới có tuyến + điểm đo `POINT`):** Palette *Dữ liệu bình đồ* → `Điểm đo → Tạo điểm từ đối tượng AutoCAD` (`DIEMDO_TDT`) → `Mô hình địa hình → Thêm mới` → `Thêm mới các đối tượng (ALL)` → **Build mô hình** → `HCT` gán địa hình & **Phát sinh cọc** (kiểm mọi cọc có cao độ khác `0`).
+
+### 7.2. Lộ trình 6 bước sửa lỗi tuyến TDT chuẩn từ báo cáo `KTALL`
+1. **Bước 0 — Sao lưu & khóa môi trường:** Sao lưu `..._TRUOC_SUA.dwg`, chỉ giữ 1 phiên `acad.exe`, tắt Unikey sang `E`.
+2. **Bước 1 — Sửa bán kính cong nằm `R < Rmin`:** Chạy `CN` (`_TKD_HCYTC`) nâng `R` đạt chuẩn (hoặc dùng `scripts/curve_radius_auto_heal.py` kiểm toán trước), sau đó mở `HCT` phát sinh lại cọc.
+3. **Bước 2 — Trắc dọc & chèn đủ đường cong đứng:** Chạy `TD` (`1000/200`) / `DD` → chạy `CD` tại mọi đỉnh đổi dốc có $|\Delta i| > 1\%$ (`Vtk ≥ 60 km/h`) hoặc $> 2\%$ (`Vtk < 60 km/h`) đảm bảo $R_v \ge R_{\min}$ và $K_v \ge L_{cd,\min}$ → chạy `CNDD` (*Thiết kế lại*) → `DIENTKTD`.
+4. **Bước 3 — Trắc ngang & khuôn áo đường:** Xóa đồ họa `TN` cũ nếu đổi tỷ lệ → chạy `TN` → `TKTN` → `TKAD` (khuôn `1` mặt đường đã kiểm toán `TCCS 38:2022` & khuôn `6` lề gia cố) → `DIENTKTN`.
+5. **Bước 4 — Tính diện tích `DAODAP` & xuất `BTH`:** Chạy `DAODAP` từng lượt trên dòng 1 (không dấu phẩy trong tên, không bấm Enter trong lưới), xóa `ACAD_TABLE` cũ trước khi chạy `BTH`, bổ sung `VS_*` (`VACHSON41.lsp`) nếu có hạng mục ATGT.
+6. **Bước 5 — Hậu xử lý hình thức & tái kiểm `KTALL`:** Xử lý 5 lỗi trình bày TDT (Mục 5.3) về `0` chồng lấn → chạy `KTALL` xác nhận `7/7 KTBUOC [OK]`, `KTDOC 0 lỗi`, `KTBTH` đạt, `KLSON` khớp → trả `DYNMODE=1, FILEDIA=1, PROXYNOTICE=1` và lưu `.dwg`.
+
+---
+
 # Quy Cách Trình Bày Bản Vẽ Xây Dựng & Đường Giao Thông Tại Việt Nam
 
 *(Tài liệu chuẩn tích hợp trong plugin `vn-infra-consulting` — áp dụng cho cả công tác lập bản vẽ AutoCAD qua MCP và thẩm tra hình thức/quy cách hồ sơ bản vẽ).*
