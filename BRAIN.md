@@ -87,6 +87,7 @@ Luôn kết thúc mỗi bước chuyên môn chính bằng **3 dòng bàn giao**
 | [knowledge/03_tham_tra_du_toan_quy_hoach.md](knowledge/03_tham_tra_du_toan_quy_hoach.md) | Thẩm tra (mẫu đơn vị thẩm tra), Dự toán MATY/Bắc Nam, Quy hoạch MCA |
 | [knowledge/04_quy_trinh_van_hanh_bo_nao.md](knowledge/04_quy_trinh_van_hanh_bo_nao.md) | Quy trình 4 bước, quản lý phiên, mẫu bộ não dự án & an toàn dữ liệu |
 | [knowledge/05_nhat_ky_duc_ket_kinh_nghiem.md](knowledge/05_nhat_ky_duc_ket_kinh_nghiem.md) | Nhật ký bài học thực chiến đa AI (`v1.1 → v2.5`) & 33 quy tắc từ bộ nhớ làm việc |
+| [knowledge/06_quy_trinh_thiet_ke_vach_son_bien_bao.md](knowledge/06_quy_trinh_thiet_ke_vach_son_bien_bao.md) | Cơ sở tiêu chuẩn, công cụ CAD/GIS, thiết kế vạch/biển, đo bóc và QA |
 | [resources/](resources/) | Mẫu chuẩn JSON Bắc Nam/BCKTKT 2026, bộ mẫu bảng & thư viện TDT 2026, checklist thiết kế GT & `GEMINI_template.md` |
 | [scripts/](scripts/) | 6 script Python: kiểm toán BOQ, tự sửa bán kính cong, kiểm toán 6 lớp tuyến/BOQ, MCA, khởi tạo bộ não & sao lưu |
 | [tests/](tests/) | Bộ kiểm thử hồi quy (`unittest`): bảo vệ bí mật dữ liệu & tự sửa/kiểm toán kỹ thuật |

@@ -22,7 +22,8 @@ vn-infra-ai-brain/
 │   ├── 02_tdt_autocad_ban_ve_tcvn.md
 │   ├── 03_tham_tra_du_toan_quy_hoach.md
 │   ├── 04_quy_trinh_van_hanh_bo_nao.md
-│   └── 05_nhat_ky_duc_ket_kinh_nghiem.md
+│   ├── 05_nhat_ky_duc_ket_kinh_nghiem.md
+│   └── 06_quy_trinh_thiet_ke_vach_son_bien_bao.md
 ├── scripts/
 │   ├── audit_boq_excel.py            ← Kiểm toán tự động công thức & bẫy Excel BOQ/Dự toán
 │   ├── auto_audit_heal_alignment.py  ← Cổng kiểm toán 6 lớp tuyến đường & đồng bộ BOQ/pháp lý 2026
@@ -59,6 +60,7 @@ vn-infra-ai-brain/
 - **KB #3 Thẩm tra, Dự toán & Quy hoạch:** `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/knowledge/03_tham_tra_du_toan_quy_hoach.md`
 - **KB #4 Quy trình vận hành & Bộ não dự án:** `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/knowledge/04_quy_trinh_van_hanh_bo_nao.md`
 - **KB #5 Nhật ký đúc kết thực chiến:** `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/knowledge/05_nhat_ky_duc_ket_kinh_nghiem.md`
+- **KB #6 Quy trình thiết kế vạch sơn và biển báo:** `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/knowledge/06_quy_trinh_thiet_ke_vach_son_bien_bao.md`
 - **Checklist Thiết kế HTGT:** `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/resources/checklist_thiet_ke_gt.md`
 - **Chuẩn Dự toán Bắc Nam & BCKTKT 2026 (JSON):** `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/resources/mau_du_toan_bacnam_va_tm_bcktkt_2026.json`
 - **Chuẩn Bảng TD/TN & Thư viện TDT 2026 (JSON):** `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/resources/mau_bang_td_tn_chuan_tdt.json` & `https://raw.githubusercontent.com/quoclepr/vn-infra-ai-brain/main/resources/thu_vien_tdt_chuan_2026.json`
