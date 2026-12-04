@@ -1,0 +1,106 @@
+{
+  "template_id": "VN-INFRA-BACNAM-BCKTKT-2026-v1.1",
+  "calibrated_effective_date": "2026-07-01",
+  "jurisdiction": "Tỉnh Khánh Hòa (bao gồm Ninh Thuận cũ sau sáp nhập 01/07/2025), VN-2000 kinh tuyến trục 108°15'",
+  "legal_stack_2026": [
+    "Luật Xây dựng số 135/2025/QH15 (hiệu lực 01/07/2026, thay Luật XD 2014 & 62/2020)",
+    "Luật Đường bộ số 35/2024/QH15 & Luật TTATGTĐB số 36/2024/QH15",
+    "Nghị định số 175/2024/NĐ-CP (quản lý hoạt động xây dựng — kiểm tra văn bản hướng dẫn Luật XD 135/2025)",
+    "Nghị định số 206/2026/NĐ-CP (15/06/2026, hiệu lực 01/07/2026, thay NĐ 10/2021/NĐ-CP)",
+    "Thông tư số 36/2026/TT-BXD (đính chính QĐ 1538/QĐ-BXD, VBHN 89/2026 ngày 25/09/2026, thay TT 11/2021)",
+    "Thông tư số 37/2026/TT-BXD (26/06/2026, thay TT 13/2021)",
+    "Thông tư số 38/2026/TT-BXD (26/06/2026, hiệu lực 01/07/2026, thay TT 12/2021 — Định mức XD & PL VIII)",
+    "Nghị định số 193/2026/NĐ-CP (01/06/2026 — Quyết toán vốn dự án, Điều 20 kiểm toán & thẩm tra QT)",
+    "Nghị định số 220/2026/NĐ-CP (22/06/2026, hiệu lực 01/07/2026 — Bảo hiểm công trình)",
+    "Thông tư số 149/2026/TT-BTC (hiệu lực 23/11/2026 — Phí thẩm định dự án/BCKTKT)",
+    "Nghị định số 174/2025/NĐ-CP (Thuế GTGT 8% có điều kiện đến 31/12/2026; áp 10% nếu thực hiện sau 31/12/2026)",
+    "Quyết định số 646/QĐ-SXD ngày 03/07/2026 của Sở Xây dựng tỉnh Khánh Hòa (Bộ đơn giá XD công trình)"
+  ],
+  "forbidden_expired_laws": [
+    "NĐ 32/2015/NĐ-CP",
+    "NĐ 10/2021/NĐ-CP",
+    "TT 11/2021/TT-BXD",
+    "TT 12/2021/TT-BXD",
+    "TT 13/2021/TT-BXD",
+    "QĐ 957/QĐ-BXD"
+  ],
+  "bacnam_workbook_structure": {
+    "sheets": [
+      "TONG MUC DAU TU",
+      "THKP",
+      "Du toan",
+      "Gia tri vat tu",
+      "Khoi luong",
+      "Don gia",
+      "Thong so",
+      "Chi phi khac",
+      "Can cu du toan",
+      "Nguon tai lieu"
+    ],
+    "thkp_road_rates_tt36_2026": {
+      "note": "[CẦN XÁC MINH HIỆU LỰC & NỘI SUY THEO QUY MÔ GXD TẠI THỜI ĐIỂM LẬP]",
+      "C_chi_phi_chung": 0.062,
+      "TT_chua_xac_dinh_kl": 0.02,
+      "TL_thu_nhap_chiu_thue_giao_thong": 0.06,
+      "LT_nha_tam_tuyen_ngan": 0.011,
+      "LT_nha_tam_theo_tuyen_dai": 0.022,
+      "VAT_2026_nd174": 0.08,
+      "VAT_sau_2026": 0.1,
+      "formula_sequence": [
+        "T = VL + NC + MTC",
+        "GT = C + TT",
+        "Z = T + GT",
+        "TL = (T + GT) * 6.0%",
+        "G = GXDTT = T + GT + TL",
+        "GTGT = GXDTT * VAT",
+        "GXDST = GXDTT + GTGT",
+        "LT = GXDTT * LT% * (1 + VAT)",
+        "TC = GXD = GXDST + LT"
+      ]
+    },
+    "tmdt_structure": {
+      "I_GXD": [
+        "I.1 Chi phí xây dựng các hạng mục (THKP)",
+        "I.2 Chi phí nhà tạm (LT)"
+      ],
+      "II_GTB": "Chi phí thiết bị (0 nếu không mua sắm)",
+      "III_GQLDA": "GXDTT * tỷ lệ PL VIII Bảng 1.1 TT 38/2026 * K (không VAT khi CĐT/BQLDA tự thực hiện)",
+      "IV_GTV": [
+        "TV1: Khảo sát địa hình/địa chất/thủy văn",
+        "TV2: Giám sát khảo sát (PL VIII TT 38/2026)",
+        "TV3: Lập BCKTKT công trình giao thông (nội suy PL VIII TT 38/2026 theo GXDTT)",
+        "TV4: Thẩm tra TKBVTC (kiểm tra mức tối thiểu theo quy định hiện hành)",
+        "TV5: Thẩm tra dự toán (kiểm tra mức tối thiểu theo quy định hiện hành)",
+        "TV6: Giám sát thi công xây dựng"
+      ],
+      "V_GK": [
+        "K1: Phí thẩm định BCKTKT (TT 149/2026/TT-BTC, không VAT)",
+        "K2: Chi phí đảm bảo ATGT trong quá trình thi công (tách dự toán riêng khi thi công trên đường khai thác)",
+        "K3: Bảo hiểm công trình (NĐ 220/2026/NĐ-CP, VAT 10%)",
+        "K4: Kiểm toán độc lập báo cáo quyết toán (NĐ 193/2026/NĐ-CP Điều 20)",
+        "K5: Thẩm tra, phê duyệt quyết toán (NĐ 193/2026/NĐ-CP Điều 20, K=0,5 khi đã kiểm toán)"
+      ],
+      "VI_GDP": "GDP1 (<= 5% cho BCKTKT theo PL II TT 36/2026) + GDP2 (trượt giá; 0 nếu thi công <= 12 tháng). CẤM ÂM DỰ PHÒNG!"
+    },
+    "compaction_conversion_factors": {
+      "note": "[Giả định chờ duyệt — xác minh lại theo định mức & thiết kế từng công trình]",
+      "he_so_dam_nen_K_dn_bu_taluy": 1.1,
+      "he_so_dam_nen_K_dn_K98": 1.13
+    }
+  },
+  "bcktkt_narrative_outline_2026": [
+    "BÌA & THÔNG TIN CHUNG CÔNG TRÌNH (Tên công trình, Địa điểm xã/phường tỉnh Khánh Hòa, Chủ đầu tư, Nguồn vốn, Đơn vị tư vấn)",
+    "I. SỰ CẦN THIẾT ĐẦU TƯ (1. Hiện trạng công trình; 2. Sự cần thiết đầu tư)",
+    "II. QUY MÔ, CẤP CÔNG TRÌNH & PHƯƠNG ÁN THIẾT KẾ (1. Loại, cấp công trình; 2. Quy mô công trình; 3. Tiêu chuẩn áp dụng khảo sát; 4. Tiêu chuẩn áp dụng thiết kế & Pháp lý 01/07/2026; 5. Nội dung, phương án thiết kế: Bình đồ, Trắc dọc, Mặt cắt ngang, Kết cấu áo đường TCCS 38:2022, ATGT QCVN 41:2024, Đảm bảo ATGT thi công)",
+    "III. TỔNG HỢP KHỐI LƯỢNG & DỰ TOÁN XÂY DỰNG CÔNG TRÌNH (Đồng bộ 0 đồng với Mẫu Dự toán Bắc Nam 2026)",
+    "IV. TỐI ƯU KINH TẾ – KỸ THUẬT, BẢO VỆ MÔI TRƯỜNG & ĐIỀU KIỆN PHÁT HÀNH CHÍNH THỨC"
+  ],
+  "mandatory_anti_bug_guards": [
+    "Không giữ sheet rác mẫu cũ (địa phương khác, ETA, NĐ 32/2015) trong file xuất",
+    "Cấm âm chi phí dự phòng (GDP >= 0); nếu vượt trần vốn phải báo cáo minh bạch, cấm ép đơn giá",
+    "Cấm tính trùng Đào khuôn áo đường AB.25123 khi tích phân V_đào đã trừ chiều dày kết cấu h_kc",
+    "Tách rõ ĐVT gốc 100 m³ / 100 m² (công thức chia /100 từ bảng khối lượng) chống lệch 100×",
+    "Tách riêng mã BTN C19 dày 7 cm = 5 cm cơ sở + 2×1 cm điều chỉnh",
+    "Phân biệt rành mạch V_đắp hình học vs V_đất_mua quy đổi theo hệ số đầm nén K_đn (1,10 / 1,13) và kiểm tận dụng đất đào trước khi tính mua đất + đổ thải"
+  ]
+}
