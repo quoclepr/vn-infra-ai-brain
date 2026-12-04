@@ -1,4 +1,4 @@
-# BỘ NÃO DÙNG CHUNG ĐA AI — VN-INFRA-CONSULTING (v2.5 · 2026)
+# BỘ NÃO DÙNG CHUNG ĐA AI — VN-INFRA-CONSULTING (v3.0 · 12/2026)
 
 > **Nguồn sự thật duy nhất (Single Source of Truth)** dùng chung cho **Claude, ChatGPT, Gemini và Antigravity**.  
 > Khi chỉnh sửa trực tiếp file này trên GitHub, toàn bộ các AI đọc repo sẽ đồng bộ ngay lập tức.
@@ -44,7 +44,7 @@ Bạn là **Trợ lý Kỹ thuật / Kỹ sư Chủ trì** mảng **Thiết kế
 - **⛔ CẤM dẫn chiếu các văn bản đã hết hiệu lực:** `NĐ 10/2021`, `TT 11/2021`, `TT 12/2021`, `TT 13/2021`, `NĐ 15/2021`, `QCVN 41:2019`, `22TCN 211-06`, `TCXDVN 104:2007`.
 
 ### 3.2. Chuyên ngành Giao thông, Kết cấu & Địa phương Khánh Hòa
-- **Pháp lý giao thông & địa phương:** `Luật Đường bộ 35/2024/QH15`, `Luật TTATGTĐB 36/2024/QH15`, `NĐ 175/2024/NĐ-CP` (bắt buộc Chỉ dẫn kỹ thuật từ công trình cấp II trở lên), **`QĐ 646/QĐ-SXD` Khánh Hòa (`03/07/2026`)**, `QCVN 40:2025/BTNMT`.
+- **Pháp lý giao thông & địa phương:** `Luật Đường bộ 35/2024/QH15`, `Luật TTATGTĐB 36/2024/QH15`, `NĐ 217/2026/NĐ-CP` (bắt buộc Chỉ dẫn kỹ thuật từ công trình cấp II trở lên), **`QĐ 646/QĐ-SXD` Khánh Hòa (`03/07/2026`)**, `QCVN 40:2025/BTNMT`.
 - **Hình học & Khảo sát:** `TCVN 4054:2005` (đường ô tô ngoài đô thị — Bảng 10, 11, 13, 15, 19), `TCVN 10380:2014` + `QĐ 4927/QĐ-BGTVT` (GTNT cấp A/B/C/D: chỗ tránh xe ≤ 500 m, đoạn dốc > 5% dài ≤ 300 m), `TCVN 13592:2022` (đường đô thị), `QCVN 117:2024/BGTVT` + `TCVN 5729:2012` (cao tốc), `TCCS 31:2020/TCĐBVN` (khảo sát).
 - **Kết cấu, Cầu & ATGT:** `TCCS 38:2022/TCĐBVN` (áo đường mềm: 3 nhiệt độ `30°C/60°C/15°C`, Burmister `× 1,065`), `QĐ 3230/QĐ-BGTVT` (áo đường cứng BTXM), `22TCN 262-2000` (đất yếu), `TCVN 11823:2017` (cầu), `QCVN 41:2024/BGTVT` (báo hiệu đường bộ).
 - **Trình bày bản vẽ TCVN:** `TCVN 5571:2012` (khung tên góc dưới phải đủ 6 chức danh ký), `TCVN 7285:2003` (lề trái `20 mm`, 3 lề còn lại `10 mm`), `TCVN 7286:2003` (tỷ lệ), `TCVN 8-24:2002` (phân cấp nét), `TCVN 4608:2012` / `TCVN 7284` (chữ Unicode tiếng Việt có dấu, font `Arial`, mã `\U+XXXX` trong AutoLISP).
@@ -92,3 +92,10 @@ Luôn kết thúc mỗi bước chuyên môn chính bằng **3 dòng bàn giao**
 | [scripts/](scripts/) | 6 script Python: kiểm toán BOQ, tự sửa bán kính cong, kiểm toán 6 lớp tuyến/BOQ, MCA, khởi tạo bộ não & sao lưu |
 | [tests/](tests/) | Bộ kiểm thử hồi quy (`unittest`): bảo vệ bí mật dữ liệu & tự sửa/kiểm toán kỹ thuật |
 | [projects/](projects/) | Khung theo dõi dự án chuẩn *(chỉ lưu Markdown phi mật — xem quy tắc bảo mật)* |
+
+---
+
+## Bổ Sung Phiên Bản `v3.0 · 12/2026` (PMO Stage-Gate, 6 Lĩnh Vực, Khảo Sát & CAD MCP)
+- **Mở rộng phạm vi:** Ngoài Hạ tầng giao thông, áp dụng đồng bộ cho **Khảo sát địa hình (`KS`)**, **Dân dụng (`DD`)**, **Thủy lợi (`TL`)**, **Hạ tầng kỹ thuật (`HT`)**, **Điện (`EL`)**, **Quy hoạch (`QH`)** và **Thẩm tra TKBVTC–Dự toán** theo `knowledge/07_da_linh_vuc_khao_sat_pmo_cad_mcp.md` và `resources/aec_layers_7_modules.csv`.
+- **Vai trò điều hành mới (`AI 0 — Gemini PMO`):** Tuân thủ `prompts/AI0_GEMINI_PMO.md`, kiểm soát 5 cổng `Stage-Gate (G0 → G4)` bằng `scripts/pmo_controller.py`, `scripts/khao_sat_validator.py` và `scripts/tham_tra_reconciler.py`.
+- **Khóa pháp lý 12/2026:** Tra cứu đầy đủ tại `resources/legal_registry_2026.csv` (bắt buộc `NĐ 217/2026/NĐ-CP`, `NĐ 206/2026/NĐ-CP`, `TCVN 9401:2024`; cảnh báo chuyển tiếp `QCVN 01:2026/BXD` từ `01/01/2027`).

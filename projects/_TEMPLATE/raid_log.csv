@@ -1,0 +1,5 @@
+﻿Ma_RAID,Loai,Linh_Vuc,Mo_Ta,Muc_Do,Nguoi_Phu_Trach,Trang_Thai,Han_Xu_Ly
+R-001,Risk,KS,Điểm đo cao độ MIA-007 đột biến bất thường cần đo kiểm tra lại ngoài thực địa,P1,Chủ nhiệm khảo sát,OPEN,2026-12-20
+I-001,Issue,HT,Tuyến cống thoát nước mưa D800 giao cắt tuyến cáp ngầm trung thế hiện hữu,P1,Claude + Kỹ sư HT/EL,OPEN,2026-12-22
+A-001,Assumption,GT,Tạm lấy cao độ điểm đấu nối quốc lộ theo hồ sơ hiện trạng chờ văn bản thỏa thuận,P2,Chủ nhiệm thiết kế,OPEN,2026-12-25
+D-001,Decision,Chung,Chốt dùng AutoCAD 2024 bản đầy đủ kết nối AutoCAD-MCP Pro (COM) và khóa thư mục 01_MASTER chỉ đọc,P3,Giám đốc dự án,CLOSED,2026-12-04

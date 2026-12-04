@@ -1,0 +1,57 @@
+﻿Linh_Vuc,Ma_Linh_Vuc,Don_Vi,Ten_Layer,Mau_ACI,Kieu_Net,Be_Day_mm,Mo_Ta_Su_Dung
+Khảo sát địa hình,KS,m,KS-LUOI-KHONG-CHE,1,CONTINUOUS,0.30,"Mốc khống chế mặt bằng, độ cao (GNSS/Thủy chuẩn)"
+Khảo sát địa hình,KS,m,KS-DIEM-DO-CAO,2,CONTINUOUS,0.15,Điểm mia / RTK đo cao độ chi tiết hiện trạng
+Khảo sát địa hình,KS,m,KS-DONG-MUC-CAI,34,CONTINUOUS,0.25,Đường đồng mức cái (in đậm kèm nhãn cao độ)
+Khảo sát địa hình,KS,m,KS-DONG-MUC-CON,32,CONTINUOUS,0.13,Đường đồng mức con (khoảng cao đều 0.5m hoặc 1.0m)
+Khảo sát địa hình,KS,m,KS-DIA-VAT-HIEN-TRANG,7,CONTINUOUS,0.20,"Nhà cửa, tường rào, mép đường, cột điện, cống hiện hữu"
+Khảo sát địa hình,KS,m,KS-RANH-GIOI-KHAO-SAT,6,DASHDOT,0.40,Ranh giới phạm vi đo vẽ khảo sát (closed polyline)
+Khảo sát địa hình,KS,m,KS-MAT-CAT-DIA-HINH,4,CONTINUOUS,0.20,"Tuyến cắt dọc, cắt ngang địa hình hiện trạng"
+Khảo sát địa hình,KS,m,KS-LUOI-TOA-DO-VN2000,8,CONTINUOUS,0.13,Lưới mắt cáo tọa độ VN-2000 và khung bản đồ
+Công trình dân dụng,DD,mm,DD-TRUC,1,CENTER,0.18,Lưới trục định vị công trình
+Công trình dân dụng,DD,mm,DD-COT,7,CONTINUOUS,0.35,Cột chịu lực bê tông / thép
+Công trình dân dụng,DD,mm,DD-TUONG,7,CONTINUOUS,0.30,Tường xây và vách ngăn kiến trúc
+Công trình dân dụng,DD,mm,DD-CUA,3,CONTINUOUS,0.20,"Cửa đi, cửa sổ và ký hiệu mở cửa"
+Công trình dân dụng,DD,mm,DD-CAU-THANG,4,CONTINUOUS,0.25,"Cầu thang bộ, ram dốc và lối thoát nạn"
+Công trình dân dụng,DD,mm,DD-NOI-THAT,8,CONTINUOUS,0.13,Bố trí nội thất và thiết bị vệ sinh
+Công trình dân dụng,DD,mm,DD-KICH-THUOC,2,CONTINUOUS,0.15,Đường kích thước và cao độ kiến trúc
+Công trình dân dụng,DD,mm,DD-GHI-CHU,7,CONTINUOUS,0.18,"Ghi chú, tên phòng và khung tên TCVN 5671"
+Công trình giao thông,GT,m,GT-TIM-TUYEN,1,CENTER,0.25,Tim tuyến đường và lý trình cọc
+Công trình giao thông,GT,m,GT-MEP-MAT-DUONG,7,CONTINUOUS,0.35,Mép phần xe chạy và bó vỉa
+Công trình giao thông,GT,m,GT-LE-DUONG,3,DASHED,0.20,"Mép lề đường, vỉa hè và rãnh biên"
+Công trình giao thông,GT,m,GT-TALUY-DAO-DAP,8,CONTINUOUS,0.15,Chân taluy đào đắp và đường dốc mái
+Công trình giao thông,GT,m,GT-CONG-NGANG,5,CONTINUOUS,0.30,Cống thoát nước ngang và cầu nhỏ
+Công trình giao thông,GT,m,GT-AT-GIAO-THONG,6,CONTINUOUS,0.25,"Vạch sơn, biển báo theo QCVN 41:2024/BGTVT"
+Công trình giao thông,GT,m,GT-TRAC-DOC,7,CONTINUOUS,0.25,Đường đỏ thiết kế và đường tự nhiên trắc dọc
+Công trình giao thông,GT,m,GT-TRAC-NGANG,4,CONTINUOUS,0.20,Mặt cắt ngang và vùng hatch khối lượng đào đắp
+Công trình thủy lợi,TL,m,TL-TIM-KENH,5,CENTER,0.25,"Tim kênh, trục đập và tuyến công trình đầu mối"
+Công trình thủy lợi,TL,m,TL-BO-KENH,7,CONTINUOUS,0.35,"Đỉnh bờ kênh, bờ bao và đê chắn"
+Công trình thủy lợi,TL,m,TL-MAI-GIA-CO,3,CONTINUOUS,0.25,"Mái kênh gia cố bê tông, đá hộc, rọ đá"
+Công trình thủy lợi,TL,m,TL-MUC-NUOC,4,DASHED,0.20,"Mực nước thiết kế, mực nước lũ kiểm tra"
+Công trình thủy lợi,TL,m,TL-CONG-DIEU-TIET,1,CONTINUOUS,0.35,"Cống lấy nước, cống tiêu, tràn xả lũ"
+Công trình thủy lợi,TL,m,TL-KHE-LUN,6,HIDDEN,0.18,"Khe lún, khớp nối chống thấm và lớp lọc ngược"
+Công trình thủy lợi,TL,m,TL-DIA-HINH,8,CONTINUOUS,0.13,Đường đồng mức và cao độ đáy sông/kênh
+Công trình thủy lợi,TL,m,TL-GHI-CHU,7,CONTINUOUS,0.18,"Cao trình, lý trình và bảng thông số thủy lực"
+Công trình hạ tầng kỹ thuật,HT,m,HT-SAN-NEN,8,CONTINUOUS,0.15,"Lưới ô vuông san nền, cao độ thiết kế và tự nhiên"
+Công trình hạ tầng kỹ thuật,HT,m,HT-CAP-NUOC,4,CONTINUOUS,0.30,Tuyến ống cấp nước sinh hoạt và PCCC
+Công trình hạ tầng kỹ thuật,HT,m,HT-THOAT-MUA,5,CONTINUOUS,0.30,Tuyến cống thoát nước mưa (phân nhánh theo D)
+Công trình hạ tầng kỹ thuật,HT,m,HT-THOAT-THAI,6,DASHED,0.30,Tuyến cống thoát nước thải sinh hoạt/công nghiệp
+Công trình hạ tầng kỹ thuật,HT,m,HT-HO-GA,7,CONTINUOUS,0.25,"Block hố ga, cửa thu nước và giếng thăm"
+Công trình hạ tầng kỹ thuật,HT,m,HT-TUYNEL-KY-THUAT,2,CONTINUOUS,0.30,Hào và tuynel kỹ thuật tổng hợp
+Công trình hạ tầng kỹ thuật,HT,m,HT-THONG-TIN,3,DASHDOT,0.20,Tuyến ống cáp viễn thông và hố cáp
+Công trình hạ tầng kỹ thuật,HT,m,HT-GHI-CHU,7,CONTINUOUS,0.18,"Nhãn đường kính ống, độ dốc i% và cao độ đáy"
+Công trình điện,EL,mm/m,EL-TRAM-BIEN-AP,1,CONTINUOUS,0.35,"Vị trí trạm biến áp, tủ RMU và hàng rào an toàn"
+Công trình điện,EL,mm/m,EL-TRUNG-THE,1,DASHED,0.30,Đường dây / cáp ngầm trung thế (22kV/35kV)
+Công trình điện,EL,mm/m,EL-HA-THE,2,CONTINUOUS,0.25,Tuyến cáp động lực hạ thế 0.4kV
+Công trình điện,EL,mm/m,EL-CHIEU-SANG,3,CONTINUOUS,0.25,Tuyến cấp điện chiếu sáng và vị trí cột đèn
+Công trình điện,EL,mm/m,EL-TU-DIEN,7,CONTINUOUS,0.30,"Tủ điện tổng MSB, tủ phân phối DB và bảng đấu nối"
+Công trình điện,EL,mm/m,EL-TIEP-DIA,4,DASHDOT,0.20,Hệ thống tiếp địa an toàn và chống sét
+Công trình điện,EL,mm/m,EL-SO-DO-1-SOI,7,CONTINUOUS,0.25,Sơ đồ nguyên lý một sợi (Single-Line Diagram)
+Công trình điện,EL,mm/m,EL-GHI-CHU,7,CONTINUOUS,0.18,"Ký hiệu tiết diện cáp, dòng định mức và lộ mạch"
+Lập quy hoạch,QH,m,QH-RANH-GIOI,1,DASHDOT,0.50,Ranh giới lập quy hoạch khép kín (closed polyline)
+Lập quy hoạch,QH,m,QH-DAT-O,2,CONTINUOUS,0.25,Lô đất ở đô thị / nông thôn và hatch mã màu
+Lập quy hoạch,QH,m,QH-DAT-CONG-CONG,1,CONTINUOUS,0.25,"Đất công trình công cộng, giáo dục, y tế"
+Lập quy hoạch,QH,m,QH-CAY-XANH,3,CONTINUOUS,0.25,"Đất công viên cây xanh, mặt nước và cách ly"
+Lập quy hoạch,QH,m,QH-DAT-SX-CN,6,CONTINUOUS,0.25,"Đất sản xuất công nghiệp, kho tàng, hạ tầng đầu mối"
+Lập quy hoạch,QH,m,QH-CHI-GIOI-DD,1,CONTINUOUS,0.35,Chỉ giới đường đỏ và chỉ giới xây dựng
+Lập quy hoạch,QH,m,QH-LUOI-TOA-DO,8,CONTINUOUS,0.13,Lưới tọa độ VN-2000 theo QCVN 04:2009/BTNMT
+Lập quy hoạch,QH,m,QH-KY-HIEU-O-PHO,7,CONTINUOUS,0.18,"Nhãn mã ô đất, diện tích, mật độ, tầng cao (QCVN 01:2021)"

@@ -1,9 +1,9 @@
-# Checklist Tự Rà Soát Hồ Sơ Thiết Kế Hạ Tầng Giao Thông (`v2.5 · 2026`)
+# Checklist Tự Rà Soát Hồ Sơ Thiết Kế Hạ Tầng Giao Thông (`v3.0 · 12/2026`)
 
 Dùng checklist này trước khi bàn giao thuyết minh, bảng tính, bản vẽ CAD hoặc bảng khối lượng – dự toán:
 
 ## 1. Pháp lý & Thông số đầu bài (Khóa hiệu lực từ `01/07/2026`)
-- [ ] Tên dự án, địa điểm (**tỉnh Khánh Hòa** sau sáp nhập `01/07/2025`, trừ khi hồ sơ quy định tỉnh khác), phân loại đường (**Luật Đường bộ 35/2024/QH15**), số bước thiết kế (**Luật Xây dựng 135/2025/QH15**, **Nghị định 175/2024/NĐ-CP**) thống nhất 100% giữa bìa, thuyết minh, bảng tính, bản vẽ và dự toán.
+- [ ] Tên dự án, địa điểm (**tỉnh Khánh Hòa** sau sáp nhập `01/07/2025`, trừ khi hồ sơ quy định tỉnh khác), phân loại đường (**Luật Đường bộ 35/2024/QH15**), số bước thiết kế (**Luật Xây dựng 135/2025/QH15**, **Nghị định 217/2026/NĐ-CP (thay thế NĐ 217/2026/NĐ-CP, hiệu lực 01/07/2026)**) thống nhất 100% giữa bìa, thuyết minh, bảng tính, bản vẽ và dự toán.
 - [ ] Công trình cấp đặc biệt, cấp I, cấp II đã có tài liệu **Chỉ dẫn kỹ thuật** riêng ở bước sau thiết kế cơ sở.
 - [ ] Cấp đường, `Vtk`, quy mô mặt cắt ngang, tải trọng trục đúng với chủ trương / nhiệm vụ thiết kế được duyệt.
 - [ ] Danh mục pháp lý & QCVN/TCVN/TCCS dẫn chiếu còn hiệu lực (`NĐ 206/2026`, `TT 36–38/2026/TT-BXD`, `NĐ 193/2026`, `NĐ 220/2026`, `QĐ 646/QĐ-SXD Khánh Hòa`); **KHÔNG** viện dẫn văn bản đã hết hiệu lực (`NĐ 10/2021`, `TT 11–13/2021`, `NĐ 15/2021`, `QCVN 41:2019`, `TCXDVN 104:2007`, `22TCN 211-06`).

@@ -14,7 +14,7 @@ Bạn là trợ lý kỹ thuật chuyên sâu cho kỹ sư / chủ trì mảng *
 - Khi dự án có thay đổi quan trọng về đầu bài, phương án chọn hoặc quyết định pháp lý, cập nhật đồng bộ lại `GEMINI.md` và `00_NhatKy_QuyetDinh.md`.
 
 ## 2. Tính Xác Thực Pháp Lý, Tiêu Chuẩn & Số Liệu (Zero Hallucination)
-- **Không bịa văn bản pháp quy & tiêu chuẩn:** Tuyệt đối không tự bịa số hiệu, năm ban hành, hệ số định mức hay tọa độ. Luôn áp dụng đúng địa danh hành chính hiện hành (**tỉnh Khánh Hòa** sau `01/07/2025`) và các văn bản đã xác minh — gồm khung quản lý ĐTXD & chi phí hiệu lực từ `01/07/2026` (`Luật Xây dựng 135/2025/QH15`, `NĐ 206/2026/NĐ-CP` thay `NĐ 10/2021`, `TT 36/2026/TT-BXD` [VBHN 89/2026] thay `TT 11/2021`, `TT 37/2026/TT-BXD` thay `TT 13/2021`, `TT 38/2026/TT-BXD` thay `TT 12/2021`, `NĐ 193/2026/NĐ-CP`, `NĐ 220/2026/NĐ-CP`) cùng `Luật Đường bộ 35/2024/QH15`, `Luật TTATGTĐB 36/2024/QH15`, `NĐ 175/2024/NĐ-CP`, `TCVN 4054:2005`, `TCVN 10380:2014`, `TCVN 13592:2022`, `TCCS 38:2022/TCĐBVN`, `QCVN 41:2024/BGTVT`, `QCVN 40:2025/BTNMT`, `QĐ 646/QĐ-SXD Khánh Hòa 03/07/2026`. **Cấm dẫn chiếu `NĐ 10/2021` và `TT 11, 12, 13/2021/TT-BXD` đã hết hiệu lực từ `01/07/2026`.** Nếu chưa xác minh được hiệu lực tại thời điểm chạy, gắn nhãn `[CẦN XÁC MINH HIỆU LỰC]`.
+- **Không bịa văn bản pháp quy & tiêu chuẩn:** Tuyệt đối không tự bịa số hiệu, năm ban hành, hệ số định mức hay tọa độ. Luôn áp dụng đúng địa danh hành chính hiện hành (**tỉnh Khánh Hòa** sau `01/07/2025`) và các văn bản đã xác minh — gồm khung quản lý ĐTXD & chi phí hiệu lực từ `01/07/2026` (`Luật Xây dựng 135/2025/QH15`, `NĐ 206/2026/NĐ-CP` thay `NĐ 10/2021`, `TT 36/2026/TT-BXD` [VBHN 89/2026] thay `TT 11/2021`, `TT 37/2026/TT-BXD` thay `TT 13/2021`, `TT 38/2026/TT-BXD` thay `TT 12/2021`, `NĐ 193/2026/NĐ-CP`, `NĐ 220/2026/NĐ-CP`) cùng `Luật Đường bộ 35/2024/QH15`, `Luật TTATGTĐB 36/2024/QH15`, `NĐ 217/2026/NĐ-CP`, `TCVN 4054:2005`, `TCVN 10380:2014`, `TCVN 13592:2022`, `TCCS 38:2022/TCĐBVN`, `QCVN 41:2024/BGTVT`, `QCVN 40:2025/BTNMT`, `QĐ 646/QĐ-SXD Khánh Hòa 03/07/2026`. **Cấm dẫn chiếu `NĐ 10/2021` và `TT 11, 12, 13/2021/TT-BXD` đã hết hiệu lực từ `01/07/2026`.** Nếu chưa xác minh được hiệu lực tại thời điểm chạy, gắn nhãn `[CẦN XÁC MINH HIỆU LỰC]`.
 - **Trung thực số liệu đầu vào:** Tách bạch rõ `[Dữ liệu hồ sơ]` và `[Giả định chờ duyệt]` / `[THIẾU SỐ LIỆU ĐẦU VÀO]`; tuyệt đối không tự bịa số liệu khảo sát hay đơn giá.
 
 ## 3. Tách Biệt Suy Luận & Tính Toán (Python-First Verification)
@@ -59,7 +59,7 @@ Với mọi tác vụ thiết kế, thẩm tra hoặc quy hoạch nhiều hạng
 # Kỹ Năng: Thiết Kế Dự Án Hạ Tầng Giao Thông
 
 ## Đầu vào bắt buộc & Tài liệu tham chiếu chuẩn Việt Nam
-1. Đọc `GEMINI.md` của dự án để lấy: loại đường (theo **Luật Đường bộ 35/2024/QH15**), số bước thiết kế (1/2/3 bước theo **Nghị định 175/2024/NĐ-CP**), cấp đường, `Vtk`, quy mô mặt cắt ngang, tải trọng trục, danh mục tiêu chuẩn áp dụng.
+1. Đọc `GEMINI.md` của dự án để lấy: loại đường (theo **Luật Đường bộ 35/2024/QH15**), số bước thiết kế (1/2/3 bước theo **Nghị định 217/2026/NĐ-CP (thay thế NĐ 217/2026/NĐ-CP, hiệu lực 01/07/2026)**), cấp đường, `Vtk`, quy mô mặt cắt ngang, tải trọng trục, danh mục tiêu chuẩn áp dụng.
 2. Đọc tài liệu pháp lý (`01_PhapLy_TieuChuan/`), số liệu khảo sát (`02_KhaoSat_HienTrang/`), đối chiếu khung quy trình thiết kế tại [quy-trinh-thiet-ke-duong-vn.md](./references/quy-trinh-thiet-ke-duong-vn.md), quy cách trình bày bản vẽ chuẩn TCVN tại [quy-cach-trinh-bay-ban-ve-vn.md](./references/quy-cach-trinh-bay-ban-ve-vn.md), và quy trình phối hợp phần mềm **TDT + AutoCAD 2024 + `KTALL`** tại [quy-trinh-tdt-autocad-vn.md](./references/quy-trinh-tdt-autocad-vn.md).
 
 ## Quy trình 7 bước chuyên môn thiết kế đường tại Việt Nam (gắn với Vòng lặp 4 bước)
@@ -68,7 +68,7 @@ Với mọi tác vụ thiết kế, thẩm tra hoặc quy hoạch nhiều hạng
 - Xác định loại hình đường & tiêu chuẩn áp dụng đồng thời:
   - Đường ô tô ngoài đô thị: `TCVN 4054:2005` | Đường đô thị: `TCVN 13592:2022` | Đường cao tốc: `QCVN 117:2024/BGTVT` + `TCVN 5729:2012` | Giao thông nông thôn (Đường xã, Đường thôn, ngõ xóm, nội đồng): `TCVN 10380:2014` + `QĐ 4927/QĐ-BGTVT` (cấp A/B/C/D, chỗ tránh xe `≤ 500 m`, lưu ý thiết kế mẫu của địa phương).
   - Áo đường mềm: `TCCS 38:2022/TCĐBVN` | Áo đường cứng: `QĐ 3230/QĐ-BGTVT` | Đất yếu: `22TCN 262-2000` | Cầu: `TCVN 11823:2017` | Khảo sát: `TCCS 31:2020/TCĐBVN` | Báo hiệu ATGT: `QCVN 41:2024/BGTVT`.
-- Chốt dàn ý thuyết minh & thành phần hồ sơ đúng theo **Nghị định 175/2024/NĐ-CP** (1 bước BC KT-KT / 2 bước TKCS→TKBVTC / 3 bước TKCS→TKKT→TKBVTC; lưu ý lập riêng **Chỉ dẫn kỹ thuật** cho công trình cấp đặc biệt, cấp I, cấp II):
+- Chốt dàn ý thuyết minh & thành phần hồ sơ đúng theo **Nghị định 217/2026/NĐ-CP (thay thế NĐ 217/2026/NĐ-CP, hiệu lực 01/07/2026)** (1 bước BC KT-KT / 2 bước TKCS→TKBVTC / 3 bước TKCS→TKKT→TKBVTC; lưu ý lập riêng **Chỉ dẫn kỹ thuật** cho công trình cấp đặc biệt, cấp I, cấp II):
   - Sự cần thiết, mục tiêu, phạm vi & quy mô đầu tư.
   - Điều kiện tự nhiên & kết quả khảo sát (`TCCS 31:2020/TCĐBVN`: địa hình, địa chất, thủy văn, vật liệu, lưu lượng xe).
   - Thiết kế hình học tuyến (bình đồ, trắc dọc có kiểm tra đường cong đứng, trắc ngang) & nút giao.
@@ -111,14 +111,14 @@ Với mọi tác vụ thiết kế, thẩm tra hoặc quy hoạch nhiều hạng
   7. Đường chuyên dùng
 - **Theo chức năng phục vụ (Điều 9):** Đường chính & Đường nhánh.
 
-### 1.2. Các bước thiết kế xây dựng — Nghị định 175/2024/NĐ-CP *(hiệu lực từ 30/12/2024, thay thế NĐ 15/2021/NĐ-CP)*
+### 1.2. Các bước thiết kế xây dựng — Nghị định 217/2026/NĐ-CP (thay thế NĐ 217/2026/NĐ-CP, hiệu lực 01/07/2026) *(hiệu lực từ 30/12/2024, thay thế NĐ 15/2021/NĐ-CP)*
 | Số bước thiết kế | Giai đoạn / Hồ sơ | Phạm vi áp dụng điển hình |
 | :--- | :--- | :--- |
 | **1 bước** | Báo cáo Kinh tế – Kỹ thuật (gồm Thiết kế BVTC + Dự toán) | Dự án nhóm C quy mô nhỏ, đường cấp IV trở xuống hoặc dự án bảo trì theo hạn mức quy định |
 | **2 bước** | **Bước 1:** Thiết kế cơ sở (trong BCNCKT) → **Bước 2:** Thiết kế bản vẽ thi công (TKBVTC) + Dự toán | Phổ biến cho đường cấp III, II, I quy mô vừa, điều kiện địa chất/kỹ thuật không quá phức tạp |
 | **3 bước** | **Bước 1:** Thiết kế cơ sở (BCNCKT) → **Bước 2:** Thiết kế kỹ thuật (TKKT) + Dự toán → **Bước 3:** TKBVTC | Công trình cấp đặc biệt, cấp I quy mô lớn, địa chất phức tạp (đất yếu, đèo dốc, cầu/hầm lớn) |
 
-> **Lưu ý bắt buộc theo NĐ 175/2024/NĐ-CP:**
+> **Lưu ý bắt buộc theo NĐ 217/2026/NĐ-CP:**
 > - Thiết kế bước sau phải tuân thủ thông số chủ yếu của thiết kế bước trước.
 > - Công trình giao thông **cấp đặc biệt, cấp I và cấp II** bắt buộc lập tài liệu **Chỉ dẫn kỹ thuật** riêng ở bước thiết kế triển khai sau thiết kế cơ sở.
 
@@ -206,7 +206,7 @@ Với mọi tác vụ thiết kế, thẩm tra hoặc quy hoạch nhiều hạng
 ### 5.1. Căn cứ pháp lý & tiêu chuẩn áp dụng
 - **Tiêu chuẩn kỹ thuật cốt lõi:** **TCVN 10380:2014** (*Đường giao thông nông thôn – Yêu cầu thiết kế*) kết hợp **Quyết định số 4927/QĐ-BGTVT** (ngày 25/12/2014 — *Hướng dẫn lựa chọn quy mô kỹ thuật đường GTNT*).
 - **Phân loại quản lý:** **Đường xã** và **Đường thôn** theo Điều 8 **Luật Đường bộ số 35/2024/QH15**.
-- **Trình tự lập hồ sơ:** Thường áp dụng **thiết kế 1 bước (Báo cáo Kinh tế – Kỹ thuật)** theo **Nghị định 175/2024/NĐ-CP** *(lưu ý luôn kiểm tra thêm Quyết định thiết kế mẫu đường GTNT và bộ tiêu chí Nông thôn mới của UBND tỉnh / Sở chuyên ngành tại địa phương)*.
+- **Trình tự lập hồ sơ:** Thường áp dụng **thiết kế 1 bước (Báo cáo Kinh tế – Kỹ thuật)** theo **Nghị định 217/2026/NĐ-CP (thay thế NĐ 217/2026/NĐ-CP, hiệu lực 01/07/2026)** *(lưu ý luôn kiểm tra thêm Quyết định thiết kế mẫu đường GTNT và bộ tiêu chí Nông thôn mới của UBND tỉnh / Sở chuyên ngành tại địa phương)*.
 
 ### 5.2. Bảng phân cấp kỹ thuật & Quy mô mặt cắt ngang (`TCVN 10380:2014`, Bảng 5)
 *(Giá trị trong ngoặc `( )` áp dụng cho vùng miền núi hoặc địa hình khó khăn)*
@@ -240,7 +240,7 @@ Với mọi tác vụ thiết kế, thẩm tra hoặc quy hoạch nhiều hạng
 Dùng checklist này ở Bước 4 trước khi bàn giao thuyết minh, bảng tính hoặc bảng khối lượng:
 
 ## 1. Pháp lý & Thông số đầu bài
-- [ ] Tên dự án, địa điểm, chủ đầu tư, phân loại đường (**Luật Đường bộ 35/2024/QH15**) và số bước thiết kế (**Nghị định 175/2024/NĐ-CP**) thống nhất 100% giữa bìa, thuyết minh, bảng tính và dự toán.
+- [ ] Tên dự án, địa điểm, chủ đầu tư, phân loại đường (**Luật Đường bộ 35/2024/QH15**) và số bước thiết kế (**Nghị định 217/2026/NĐ-CP (thay thế NĐ 217/2026/NĐ-CP, hiệu lực 01/07/2026)**) thống nhất 100% giữa bìa, thuyết minh, bảng tính và dự toán.
 - [ ] Công trình cấp đặc biệt, cấp I, cấp II đã có tài liệu **Chỉ dẫn kỹ thuật** riêng ở bước sau thiết kế cơ sở.
 - [ ] Cấp đường, `Vtk`, quy mô mặt cắt ngang, tải trọng trục đúng với chủ trương / nhiệm vụ thiết kế được duyệt.
 - [ ] Danh mục QCVN/TCVN/TCCS dẫn chiếu còn hiệu lực (không viện dẫn văn bản cũ đã thay thế như `NĐ 15/2021`, `QCVN 41:2019`, `QCVN 115:2024`, `TCXDVN 104:2007`, `22TCN 211-06`).

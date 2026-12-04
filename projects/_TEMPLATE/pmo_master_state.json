@@ -1,0 +1,52 @@
+{
+  "project_code": "PRJ-2026-AEC-001",
+  "project_name": "[Điền tên dự án / đồ án quy hoạch]",
+  "current_gate": "G2",
+  "disciplines_in_scope": [
+    "KS",
+    "DD",
+    "GT",
+    "TL",
+    "HT",
+    "EL",
+    "QH"
+  ],
+  "total_approved_budget_vnd": 15000000000,
+  "milestones": [
+    {
+      "gate": "G0",
+      "name": "Khởi tạo & Khóa nhiệm vụ thiết kế",
+      "status": "DONE",
+      "due_date": "2026-12-10"
+    },
+    {
+      "gate": "G1",
+      "name": "Đóng băng bình đồ khảo sát địa hình VN-2000",
+      "status": "DONE",
+      "due_date": "2026-12-18"
+    },
+    {
+      "gate": "G2",
+      "name": "Hoàn thiện hồ sơ thiết kế 6 bộ môn qua CAD MCP",
+      "status": "IN_PROGRESS",
+      "due_date": "2027-01-15"
+    },
+    {
+      "gate": "G3",
+      "name": "Thẩm tra TKBVTC & Đối soát dự toán",
+      "status": "PENDING",
+      "due_date": "2027-01-28"
+    },
+    {
+      "gate": "G4",
+      "name": "Ký duyệt khung tên, đóng dấu & Bàn giao",
+      "status": "PENDING",
+      "due_date": "2027-02-05"
+    }
+  ],
+  "human_approvers": {
+    "project_director": "[Họ tên Giám đốc dự án]",
+    "chief_designer": "[Họ tên Chủ nhiệm thiết kế - Mã CCHN]",
+    "chief_verifier": "[Họ tên Chủ trì thẩm tra - Mã CCHN]"
+  }
+}

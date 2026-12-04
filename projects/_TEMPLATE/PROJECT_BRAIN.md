@@ -32,7 +32,7 @@
 
 ## 3. Khung Pháp Lý & Tiêu Chuẩn Áp Dụng (Hiệu Lực 01/07/2026)
 - [x] **Quản lý ĐTXD & Chi phí (01/07/2026):** `Luật XD 135/2025/QH15`, `NĐ 206/2026/NĐ-CP`, `TT 36/2026/TT-BXD`, `TT 37/2026/TT-BXD`, `TT 38/2026/TT-BXD`, `NĐ 193/2026/NĐ-CP`, `NĐ 220/2026/NĐ-CP`
-- [x] **Giao thông & Địa phương:** `Luật Đường bộ 35/2024/QH15`, `NĐ 175/2024/NĐ-CP`, `QĐ 646/QĐ-SXD Khánh Hòa (03/07/2026)`, `QCVN 41:2024/BGTVT`
+- [x] **Giao thông & Địa phương:** `Luật Đường bộ 35/2024/QH15`, `NĐ 217/2026/NĐ-CP`, `QĐ 646/QĐ-SXD Khánh Hòa (03/07/2026)`, `QCVN 41:2024/BGTVT`
 - [ ] **Hình học đường:** `TCVN 4054:2005` / `TCVN 10380:2014` / `TCVN 13592:2022` / `QCVN 117:2024/BGTVT`
 - [ ] **Kết cấu & Khảo sát:** `TCCS 38:2022/TCĐBVN` / `QĐ 3230/QĐ-BGTVT` / `22TCN 262-2000` / `TCVN 11823:2017` / `TCCS 31:2020/TCĐBVN`
 

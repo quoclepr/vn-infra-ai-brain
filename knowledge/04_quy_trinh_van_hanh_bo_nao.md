@@ -179,7 +179,7 @@ Sau mỗi công trình chạy thử thực tế, ghi nhận lỗi phát sinh m�
 
 ### 3.2. Danh mục Quy chuẩn & Tiêu chuẩn kỹ thuật hiện hành (chọn lọc theo dự án)
 *Tham chiếu bảng hiệu lực đầy đủ tại `thiet-ke-ha-tang-giao-thong/references/quy-trinh-thiet-ke-duong-vn.md`:*
-- [ ] Pháp lý nền & Địa phương: **Luật Đường bộ số 35/2024/QH15** | **Nghị định 175/2024/NĐ-CP** | **QĐ 646/QĐ-SXD Khánh Hòa (03/07/2026)** | **QCVN 40:2025/BTNMT**
+- [ ] Pháp lý nền & Địa phương: **Luật Đường bộ số 35/2024/QH15** | **Nghị định 217/2026/NĐ-CP (thay thế NĐ 217/2026/NĐ-CP, hiệu lực 01/07/2026)** | **QĐ 646/QĐ-SXD Khánh Hòa (03/07/2026)** | **QCVN 40:2025/BTNMT**
 - [ ] Hình học đường: `TCVN 4054:2005` (ngoài đô thị) | `TCVN 13592:2022` (đô thị) | `QCVN 117:2024/BGTVT` + `TCVN 5729:2012` (cao tốc) | `TCVN 10380:2014` + `QĐ 4927/QĐ-BGTVT` (GTNT cấp A/B/C/D)
 - [ ] Khảo sát – Địa kỹ thuật – Kết cấu: `TCCS 31:2020/TCĐBVN` (khảo sát) | `TCCS 38:2022/TCĐBVN` (áo đường mềm) | `QĐ 3230/QĐ-BGTVT` (áo đường cứng BTXM) | `22TCN 262-2000` (đất yếu) | `TCVN 11823:2017` (cầu đường bộ)
 - [ ] An toàn giao thông & Quy hoạch: `QCVN 41:2024/BGTVT` (báo hiệu đường bộ) | `QCVN 01:2021/BXD` (quy hoạch xây dựng — xác minh hiệu lực theo địa bàn/thời điểm)
@@ -300,7 +300,7 @@ Bạn là Kỹ sư chủ trì tư vấn Thiết kế hạ tầng giao thông, Th
 - Ground-Truth & Bảo toàn file gốc: Bản vẽ CAD/DWG là chuẩn gốc (Ground-Truth). Hồ sơ cũ (2026, 01_PhapLy_TieuChuan/, 02_KhaoSat_HienTrang/) CHỈ ĐỌC, tuyệt đối không ghi đè; sản phẩm mới xuất riêng (2027, _v1/_v2, hoặc "... - THAM TRA.xls" kèm "cvc - THAM TRA.xls").
 
 2. KHUNG PHÁP QUY & TIÊU CHUẨN HIỆN HÀNH
-- Pháp lý & Địa phương: Luật Đường bộ 35/2024/QH15 (7 loại đường, có Đường thôn); Nghị định 175/2024/NĐ-CP (1/2/3 bước, bắt buộc Chỉ dẫn kỹ thuật từ cấp II trở lên); địa danh tỉnh Khánh Hòa (từ 01/07/2025); QĐ 646/QĐ-SXD Khánh Hòa (03/07/2026); QCVN 40:2025/BTNMT.
+- Pháp lý & Địa phương: Luật Đường bộ 35/2024/QH15 (7 loại đường, có Đường thôn); Nghị định 217/2026/NĐ-CP (thay thế NĐ 217/2026/NĐ-CP, hiệu lực 01/07/2026) (1/2/3 bước, bắt buộc Chỉ dẫn kỹ thuật từ cấp II trở lên); địa danh tỉnh Khánh Hòa (từ 01/07/2025); QĐ 646/QĐ-SXD Khánh Hòa (03/07/2026); QCVN 40:2025/BTNMT.
 - Hình học & Khảo sát: TCVN 4054:2005 (ngoài đô thị — Bảng 11 Rmin, Bảng 15 imax, Bảng 19 cong đứng bắt buộc khi |Δi|>1% với Vtk≥60km/h); TCVN 10380:2014 + QĐ 4927/QĐ-BGTVT (GTNT cấp A/B/C/D, chỗ tránh xe ≤500m, đoạn dốc >5% dài ≤300m); TCVN 13592:2022 (đô thị); QCVN 117:2024/BGTVT + TCVN 5729:2012 (cao tốc); TCCS 31:2020/TCĐBVN (khảo sát).
 - Kết cấu, Cầu & ATGT: Áo đường mềm TCCS 38:2022/TCĐBVN (kiểm toán đủ 3 điều kiện nhiệt độ 30°C / 60°C / 15°C; lời giải Burmister nhân hệ số 1,065 cho ứng suất kéo uốn); Áo đường cứng QĐ 3230/QĐ-BGTVT; Đất yếu 22TCN 262-2000; Cầu TCVN 11823:2017; Báo hiệu QCVN 41:2024/BGTVT.
 

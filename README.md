@@ -1,4 +1,4 @@
-# 🧠 VN-INFRA AI Shared Brain (`v2.5 · 2026`)
+# 🧠 VN-INFRA AI Shared Brain (`v3.0 · 12/2026`)
 
 > **Bộ não dùng chung tối giản trên GitHub** cho **Claude**, **ChatGPT**, **Gemini** và **Antigravity**.  
 > Chỉnh sửa trực tiếp từng file Markdown trên GitHub — **một nguồn sự thật duy nhất (`BRAIN.md`)**, không cần build phức tạp.
@@ -135,3 +135,9 @@ Kiểm thử bằng dữ liệu giả, chỉ dùng thư viện chuẩn Python:
 ```powershell
 python -m unittest discover -s tests -v
 ```
+
+---
+
+## Nâng Cấp Phiên Bản `v3.0 · 12/2026`
+- Bổ sung vai trò **AI 0 — Gemini PMO** (`prompts/AI0_GEMINI_PMO.md`), kiến thức mở rộng 6 lĩnh vực + Khảo sát + CAD MCP (`knowledge/07_da_linh_vuc_khao_sat_pmo_cad_mcp.md`), bảng pháp lý 12/2026 (`resources/legal_registry_2026.csv`), 56 layer (`resources/aec_layers_7_modules.csv`), 40 tiêu chí thẩm tra (`resources/checklist_tham_tra_tkbvtc_dutoan.csv`) và 3 script kiểm định (`khao_sat_validator.py`, `tham_tra_reconciler.py`, `pmo_controller.py`).
+- Đã cập nhật đồng bộ `Nghị định 217/2026/NĐ-CP` (thay thế `175/2024/NĐ-CP`) và dọn sạch tệp backup/nhạy cảm khỏi gói public.

@@ -12,3 +12,5 @@
    - Đầu phiên: `git pull` để nhận cập nhật mới nhất từ Claude / ChatGPT / Gemini.
    - Cuối mốc lớn: cập nhật `knowledge/05_nhat_ky_duc_ket_kinh_nghiem.md` hoặc `projects/<ma-du-an>/` rồi `git add / commit / push`.
 5. **An toàn Public Repo:** Tuyệt đối không commit file hồ sơ dự án mật, bản vẽ CAD, Excel dự toán thật hoặc thông tin cá nhân.
+
+- **AI 0 — Gemini Điều hành Dự án (PMO Stage-Gate G0→G4):** [prompts/AI0_GEMINI_PMO.md](prompts/AI0_GEMINI_PMO.md), kiến thức mở rộng [knowledge/07_da_linh_vuc_khao_sat_pmo_cad_mcp.md](knowledge/07_da_linh_vuc_khao_sat_pmo_cad_mcp.md) và bảng pháp lý [resources/legal_registry_2026.csv](resources/legal_registry_2026.csv).

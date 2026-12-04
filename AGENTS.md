@@ -11,3 +11,5 @@
    - Khi thiết kế vạch sơn/biển báo, đọc thêm `knowledge/06_quy_trinh_thiet_ke_vach_son_bien_bao.md`; xác minh hiệu lực QCVN/TCVN tại thời điểm dự án và lập ma trận mã báo hiệu–điều khoản–vị trí.
 4. **Nguyên tắc kiểm chứng:** Mọi phép tính số học / Excel BOQ / hình học / kết cấu bắt buộc chạy bằng Python (Code Interpreter hoặc `scripts/`). Khóa hiệu lực pháp quy từ `01/07/2026` (`Luật XD 135/2025`, `NĐ 206/2026`, `TT 36–38/2026`, `QĐ 646/QĐ-SXD Khánh Hòa`).
 5. **An toàn Public Repo:** Không lưu dữ liệu mật, file CAD/PDF/Office hồ sơ khách hàng hoặc khóa bí mật vào kho này.
+
+- **AI 0 — Gemini Điều hành Dự án (PMO Stage-Gate G0→G4):** [prompts/AI0_GEMINI_PMO.md](prompts/AI0_GEMINI_PMO.md), kiến thức mở rộng [knowledge/07_da_linh_vuc_khao_sat_pmo_cad_mcp.md](knowledge/07_da_linh_vuc_khao_sat_pmo_cad_mcp.md) và bảng pháp lý [resources/legal_registry_2026.csv](resources/legal_registry_2026.csv).

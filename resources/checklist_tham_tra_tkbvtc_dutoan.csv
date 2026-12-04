@@ -1,0 +1,41 @@
+﻿Ma_Kiem_Tra,Nhom,Linh_Vuc,Hang_Muc_Tham_Tra,Tac_Tu_Chinh,Muc_Do_Mac_Dinh,Can_Cu_Tham_Chieu
+KS-01,Khảo sát địa hình,KS,Kiểm tra hệ tọa độ VN-2000 (đúng kinh tuyến trục tỉnh) và hệ độ cao Quốc gia Hòn Dấu,Claude + Gemini,P1,"TT 973/2001/TT-TCĐC, QCVN 11:2008/BTNMT"
+KS-02,Khảo sát địa hình,KS,"Kiểm tra bình sai lưới khống chế GNSS/độ cao và hồ sơ sơ họa, bàn giao mốc",ChatGPT + Gemini,P1,"TCVN 9398:2012, TCVN 9401:2024"
+KS-03,Khảo sát địa hình,KS,"Chạy khao_sat_validator.py kiểm tra điểm trùng, điểm nhảy cao độ và mật độ điểm theo tỷ lệ",Claude,P1,TT 68/2015/TT-BTNMT
+KS-04,Khảo sát địa hình,KS,"Kiểm tra đường đồng mức không cắt nhau, đủ địa vật hiện trạng & công trình ngầm trên CAD",Antigravity + Gemini,P2,"TCVN 9398:2012, TT 68/2015/TT-BTNMT"
+TT-PL-01,TKBVTC - Pháp lý,Chung,Kiểm tra sự phù hợp TKBVTC với Thiết kế cơ sở và nhiệm vụ thiết kế được duyệt,Gemini,P1,Luật Xây dựng 135/2025/QH15 & NĐ 217/2026/NĐ-CP (hiệu lực 01/07/2026)
+TT-PL-02,TKBVTC - Pháp lý,Chung,"Kiểm tra đủ khung tên, tỷ lệ, danh mục bản vẽ và vị trí chữ ký chủ trì/chủ nhiệm",Antigravity + Gemini,P2,NĐ 217/2026/NĐ-CP (quy cách hồ sơ thiết kế)
+TT-PL-03,TKBVTC - Pháp lý,Chung,"Kiểm tra hiệu lực chứng chỉ hành nghề chủ nhiệm khảo sát, thiết kế các bộ môn",Gemini,P1,Quy định năng lực hoạt động xây dựng
+TT-PL-04,TKBVTC - Pháp lý,Chung,Đối chiếu tính đồng bộ mô hình BIM với bản vẽ 2D (nếu thuộc diện bắt buộc BIM),Claude + Gemini,P1,NĐ 217/2026/NĐ-CP (bắt buộc BIM công trình xây dựng mới từ cấp II trở lên)
+TT-DD-01,TKBVTC - Kỹ thuật,DD,"Kiểm tra mật độ xây dựng, khoảng lùi, chiều cao tầng và cốt cao độ ±0.000",Antigravity + Gemini,P1,"QCVN 01:2021/BXD (hết hiệu lực 31/12/2026) / QCVN 01:2026/BXD (TT 46/2026/TT-BXD, hiệu lực 01/01/2027), TCVN 5671:2012"
+TT-DD-02,TKBVTC - Kỹ thuật,DD,"Kiểm tra khoảng cách thoát nạn, bề rộng hành lang/cầu thang và khoang cháy",Claude + Gemini,P1,Luật PCCC 55/2024/QH15, NĐ 105/2025/NĐ-CP, QCVN 06:2022/BXD & Sửa đổi 1:2023
+TT-DD-03,TKBVTC - Kỹ thuật,DD,"Đối chiếu kích thước cột/dầm/lỗ mở giữa bản vẽ Kiến trúc, Kết cấu và MEP",Antigravity + Claude,P1,Kiểm tra xung đột bộ môn
+TT-DD-04,TKBVTC - Kỹ thuật,DD,"Kiểm tra thống kê thép, bảng cửa và diện tích sàn khớp giữa bản vẽ và thuyết minh",Antigravity + ChatGPT,P2,TCVN 5671:2012
+TT-GT-01,TKBVTC - Kỹ thuật,GT,"Kiểm tra bán kính đường cong nằm/đứng, tầm nhìn và độ dốc dọc tối đa",Claude + Gemini,P1,Tiêu chuẩn thiết kế đường ô tô
+TT-GT-02,TKBVTC - Kỹ thuật,GT,"Kiểm tra hệ thống vạch sơn, biển báo và tổ chức giao thông nút giao",Gemini,P1,QCVN 41:2024/BGTVT
+TT-GT-03,TKBVTC - Kỹ thuật,GT,Kiểm tra khép kín polyline đào/đắp trên trắc ngang và đối soát bảng khối lượng cọc,Antigravity + Claude,P1,Đo bóc khối lượng CAD MCP
+TT-TL-01,TKBVTC - Kỹ thuật,TL,Đối chiếu cao trình đỉnh đập/bờ kênh với mực nước thiết kế và mực nước lũ kiểm tra,Claude + Gemini,P1,Báo cáo thủy văn - thủy lực
+TT-TL-02,TKBVTC - Kỹ thuật,TL,"Kiểm tra chi tiết khe lún, khớp nối chống thấm, lớp lọc ngược và gia cố mái",Gemini,P1,TCVN thiết kế thủy lợi
+TT-TL-03,TKBVTC - Kỹ thuật,TL,"Đối soát diện tích bê tông lát mái, đá hộc, rọ đá từ layer TL- với thuyết minh",Antigravity + Claude,P2,Đo bóc khối lượng CAD MCP
+TT-HT-01,TKBVTC - Kỹ thuật,HT,"Kiểm tra cao độ san nền, hướng dốc thoát nước mặt và điểm đấu nối khu vực",Antigravity + Gemini,P1,QCVN 01:2021/BXD (hết hiệu lực 31/12/2026) / QCVN 01:2026/BXD (TT 46/2026/TT-BXD, hiệu lực 01/01/2027)
+TT-HT-02,TKBVTC - Kỹ thuật,HT,Kiểm tra độ dốc tối thiểu tuyến cống mưa/thải và cao độ đáy hố ga liên tiếp,Claude + Antigravity,P1,TCVN 7957:2023 (Thoát nước) & TCVN 13606:2023 (Cấp nước)
+TT-HT-03,TKBVTC - Kỹ thuật,HT,"Kiểm tra giao cắt không gian giữa cống thoát nước, ống cấp nước và cáp ngầm",Claude + Antigravity,P1,Tổng hợp đường dây đường ống
+TT-EL-01,TKBVTC - Kỹ thuật,EL,Kiểm tra sự đồng bộ giữa Sơ đồ một sợi (SLD) với mặt bằng tuyến cáp và tủ điện,Antigravity + Gemini,P1,Luật Điện lực 61/2024/QH15, Thông tư 02/2025/TT-BCT, QĐ 278/QĐ-EVN
+TT-EL-02,TKBVTC - Kỹ thuật,EL,"Kiểm tra tính toán phụ tải, cân bằng pha, sụt áp, chọn tiết diện cáp và aptomat",Claude,P1,Tiêu chuẩn thiết kế điện
+TT-EL-03,TKBVTC - Kỹ thuật,EL,"Kiểm tra hệ thống tiếp địa an toàn, chống sét và hành lang an toàn lưới điện",Gemini,P1,QCVN kỹ thuật điện
+TT-QH-01,TKBVTC - Quy hoạch,QH,Kiểm tra ranh giới lập quy hoạch khép kín và khớp hệ tọa độ VN-2000 từ bản đồ KS-,Antigravity + Claude,P1,QCVN 04:2009/BTNMT
+TT-QH-02,TKBVTC - Quy hoạch,QH,Kiểm tra tổng bảng cân bằng sử dụng đất khớp 100% diện tích từng lô trên CAD,Antigravity + Claude,P1,QCVN 01:2021/BXD (hết hiệu lực 31/12/2026) / QCVN 01:2026/BXD (TT 46/2026/TT-BXD, hiệu lực 01/01/2027)
+TT-QH-03,TKBVTC - Quy hoạch,QH,"Kiểm tra chỉ tiêu đất cây xanh, hạ tầng xã hội, chỉ giới đường đỏ và khoảng lùi",Gemini + ChatGPT,P1,QCVN 01:2021/BXD (hết hiệu lực 31/12/2026) / QCVN 01:2026/BXD (TT 46/2026/TT-BXD, hiệu lực 01/01/2027)
+TT-DT-01,Dự toán - Khối lượng,Chung,Chạy tham_tra_reconciler.py đối soát 100% khối lượng CAD MCP với bảng dự toán,Claude + Antigravity,P1,Thông tư 36/2026/TT-BXD & VBHN 35/VBHN-BXD (đo bóc khối lượng)
+TT-DT-02,Dự toán - Khối lượng,Chung,Phát hiện công tác tính trùng giữa các hạng mục hoặc sai hệ số chuyển đổi đơn vị,Claude + ChatGPT,P1,Thông tư 36/2026/TT-BXD & VBHN 35/VBHN-BXD (đo bóc khối lượng)
+TT-DT-03,Dự toán - Định mức,Chung,"Kiểm tra tính đúng đắn của mã hiệu định mức xây dựng, lắp đặt, khảo sát áp dụng",ChatGPT + Gemini,P1,Thông tư 38/2026/TT-BXD (định mức xây dựng mới; TT 37/2026/TT-BNNMT cho thủy lợi)
+TT-DT-04,Dự toán - Định mức,Chung,"Rà soát các mã tạm tính (TT), mã vận dụng và yêu cầu hồ sơ thuyết minh chiết tính",ChatGPT + Gemini,P2,Nghị định 206/2026/NĐ-CP (thay thế NĐ 10/2021/NĐ-CP)
+TT-DT-05,Dự toán - Đơn giá,Chung,Đối chiếu đơn giá vật liệu với công bố giá địa phương tại thời điểm lập dự toán,ChatGPT,P1,Thông tư 36/2026/TT-BXD (cập nhật TT 11/2021 & TT 60/2025/TT-BXD)
+TT-DT-06,Dự toán - Đơn giá,Chung,Kiểm tra báo giá thiết bị/vật tư đặc thù (báo giá thị trường / chứng thư thẩm định giá),Gemini + ChatGPT,P2,Nghị định 206/2026/NĐ-CP (thay thế NĐ 10/2021/NĐ-CP)
+TT-DT-07,Dự toán - Đơn giá,Chung,Kiểm tra đơn giá nhân công và giá ca máy theo quyết định công bố của UBND tỉnh,ChatGPT,P1,Thông tư 36/2026/TT-BXD & VBHN 35/VBHN-BXD (đo bóc khối lượng)
+TT-DT-08,Dự toán - Chi phí đuôi,Chung,"Kiểm tra tỷ lệ % chi phí gián tiếp, thu nhập chịu thuế tính trước theo đúng loại công trình",Claude + ChatGPT,P1,Thông tư 36/2026/TT-BXD (cập nhật TT 11/2021 & TT 60/2025/TT-BXD)
+TT-DT-09,Dự toán - Chi phí đuôi,Chung,"Kiểm tra thuế suất GTGT áp dụng cho xây lắp, thiết bị và dịch vụ tư vấn",ChatGPT,P1,Luật Thuế GTGT hiện hành
+TT-DT-10,Dự toán - Tổng hợp,Chung,"Kiểm tra nội suy tỷ lệ chi phí QLDA, tư vấn thiết kế, thẩm tra, giám sát theo quy mô",Claude,P2,Thông tư 38/2026/TT-BXD (định mức xây dựng mới; TT 37/2026/TT-BNNMT cho thủy lợi)
+TT-DT-11,Dự toán - Tổng hợp,Chung,Kiểm tra chi phí dự phòng khối lượng phát sinh và dự phòng trượt giá,Claude + Gemini,P2,NĐ 206/2026/NĐ-CP & TT 36/2026/TT-BXD
+TT-DT-12,Dự toán - Tổng hợp,Chung,Đối chiếu Tổng dự toán sau thẩm tra không vượt Tổng mức đầu tư đã phê duyệt,Gemini,P1,"NĐ 206/2026/NĐ-CP"
+TT-DT-13,Dự toán - Báo cáo,Chung,Xuất Bảng tổng hợp giá trị tăng/giảm sau thẩm tra và dự thảo Báo cáo kết quả thẩm tra,ChatGPT + Gemini,P2,NĐ 217/2026/NĐ-CP & NĐ 206/2026/NĐ-CP
