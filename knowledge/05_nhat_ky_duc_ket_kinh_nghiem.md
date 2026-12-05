@@ -131,3 +131,6 @@
 
 ### Q. Khóa định danh dạng số trong bảng khối lượng — bổ sung 05/12/2026
 58. **Không dùng STT dạng số làm khóa tổng hợp khi có thể bị ép kiểu.** Các nhãn như `2.1` và `2.10` là mã phân cấp khác nhau nhưng điều kiện `SUMIF/SUMIFS` có thể coi là cùng giá trị số, kể cả khi ô nguồn được ghi dưới dạng chuỗi. Dùng ID có tiền tố chữ và duy nhất cho từng dòng; với một nhóm diện tích trừ đã xác định rõ, cộng trực tiếp các dòng thành phần và kiểm độc lập bằng Python. Khi sửa công thức đối chiếu phải tính lại, kiểm giá trị lưu và thử trong Excel; không dựa riêng vào định dạng Text hoặc cache cũ để xác nhận kết quả.
+
+### R. Kiểm tra phiên bản tiêu chuẩn tại ngày lập hồ sơ — bổ sung 06/12/2026
+59. **Danh mục đầu bài có thể chứa tiêu chuẩn đã bị thay thế.** VSQI xác nhận TCVN 9398:2026 được công bố theo QĐ 3843/QĐ-BKHCN ngày 19/09/2026 và thay bản 2012; TCVN 9401:2024 là bản hiện hành về GNSS. Khi đầu bài vừa ghi bản cũ vừa yêu cầu chỉ dùng tiêu chuẩn hiện hành, đối chiếu danh mục chính thức, thông báo việc hiệu chỉnh và ghi đúng bản áp dụng trong hồ sơ; lưu dấu vết kiểm chứng riêng. Cập nhật đồng thời bảng pháp lý và hướng dẫn chuyên ngành để tránh tái dùng danh mục cũ. Nguồn: [VSQI — TCVN 9398:2026](https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+9398%3A2026), [VSQI — TCVN 9401:2024](https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+9401%3A2024).

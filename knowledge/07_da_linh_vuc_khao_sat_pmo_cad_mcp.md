@@ -11,13 +11,15 @@
 ## 2. Chuẩn hóa 7 mã lĩnh vực & đơn vị bản vẽ (`resources/aec_layers_7_modules.csv`)
 | Mã | Lĩnh vực | Đơn vị | Tiêu chuẩn / Quy chuẩn trọng tâm (cập nhật 12/2026) |
 | :--- | :--- | :---: | :--- |
-| `KS` | Khảo sát địa hình công trình & quy hoạch | `m` | `TCVN 9398:2012`, `TCVN 9401:2024` (GNSS), `TT 68/2015/TT-BTNMT`, `QCVN 81:2024/BTNMT`, `NĐ 288/2025/NĐ-CP` (UAV), VN-2000 `108°15'` / Hòn Dấu |
+| `KS` | Khảo sát địa hình công trình & quy hoạch | `m` | `TCVN 9398:2026`, `TCVN 9401:2024` (GNSS), `TT 68/2015/TT-BTNMT`, `QCVN 81:2024/BTNMT`, `NĐ 288/2025/NĐ-CP` (UAV), VN-2000 `108°15'` / Hòn Dấu |
 | `DD` | Công trình dân dụng | `mm` | `TCVN 5671:2012`, `Luật PCCC 55/2024/QH15`, `NĐ 105/2025/NĐ-CP`, `QCVN 06:2022/BXD` (SĐ 1:2023) |
 | `GT` | Công trình giao thông | `m` | `Luật Đường bộ 35/2024/QH15`, `TCVN 4054:2005`, `TCVN 10380:2014`, `TCVN 13592:2022`, `QCVN 41:2024/BGTVT` |
 | `TL` | Công trình thủy lợi | `m` | `TT 37/2026/TT-BNNMT` (định mức chuyên ngành), TCVN thiết kế thủy lợi & báo cáo thủy văn – thủy lực |
 | `HT` | Công trình hạ tầng kỹ thuật | `m` | `TCVN 13606:2023` (Cấp nước), `TCVN 7957:2023` (Thoát nước), `QCVN 01:2021/BXD` → `QCVN 01:2026/BXD` (từ `01/01/2027`) |
 | `EL` | Công trình điện | `mm/m` | `Luật Điện lực 61/2024/QH15`, `TT 02/2025/TT-BCT`, `QĐ 278/QĐ-EVN` (25/02/2026) |
 | `QH` | Lập quy hoạch đô thị & nông thôn | `m` | `Luật 47/2024/QH15` (sửa bởi `144/2025/QH15`), `NĐ 178/2025/NĐ-CP` (sửa bởi `34/2026/NĐ-CP`), `QCVN 01:2026/BXD` (`TT 46/2026/TT-BXD`, hiệu lực `01/01/2027`) |
+
+TCVN 9398:2026 được công bố theo QĐ 3843/QĐ-BKHCN ngày 19/09/2026; danh mục VSQI xác nhận bản hiện hành và bản 2012 đã bị thay thế. TCVN 9401:2024 là bản hiện hành cho GNSS. Nguồn: [VSQI — TCVN 9398:2026](https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+9398%3A2026), [VSQI — TCVN 9401:2024](https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+9401%3A2024). Khóa phiên bản theo ngày lập hồ sơ; hệ tọa độ và cao độ phải được xác định trong nhiệm vụ khảo sát, không tự suy ra từ tên tiêu chuẩn.
 
 ## 3. Bộ 3 động cơ kiểm định mới bổ sung trong `scripts/`
 - `scripts/khao_sat_validator.py`: Quét điểm trùng tọa độ VN-2000, điểm đột biến cao độ Hòn Dấu và mật độ điểm đo (`điểm/ha`).
