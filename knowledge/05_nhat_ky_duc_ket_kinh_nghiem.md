@@ -146,3 +146,10 @@
 63. Không chọn nền chỉ theo tên tệp. So sánh SHA-256 để nhận diện bản trùng; đọc INSUNITS, INSBASE, tọa độ và lớp đường, rồi kiểm phủ theo lý trình từ đầu đến cuối. Median khoảng cách nhỏ không chứng minh phủ đủ toàn tuyến; ghi rõ đoạn thiếu và giữ nguyên thiết kế, không dịch/xoay nền để lấp khoảng thiếu.
 64. Nguồn có chữ và nét đường chung layer: đóng băng lớp đó sẽ mất cả đường. Có thể dùng mặt nạ trong host, đặt Xref dưới mặt nạ và thiết kế trên cùng; phối hợp XCLIP hành lang với biên viewport, kiểm đủ trang và so sánh hình học/khối lượng trước–sau. Không sửa nguồn read-only để làm sạch hình.
 65. AutoCAD Core Console có thể nạp/lưu Xref khi COM không kết nối. Kiểm lệnh và marker thực, không chỉ mã thoát: kết thúc đầy đủ các menu -LAYER State bằng Enter, dùng tên DXFOUT tạm mới để tránh nhầm prompt ghi đè. Trong lần kiểm thực tế, DXFOUT giữ INSERT/layer nhưng không ghi external BLOCK definitions; phải kiểm định nghĩa Xref trước khi dùng DXF native thay bản DXF hợp lệ. Giữ DWG native, log AUDIT, đường dẫn tương đối và kiểm SPATIAL_FILTER riêng.
+
+
+### U. Rà soát vạch sơn và bản in native qua nhiều layout — bổ sung 06/12/2026
+
+66. Kiểm tra polyline kín bằng giao cắt từng cạnh hoặc is_simple, kể cả đường viền chỉ tính chiều dài. Đầu mũi đảo có thể tự cắt do nhóm đỉnh cung bị đảo thứ tự; sửa thứ tự đỉnh, đo lại chiều dài cung giải tích và đồng bộ BOQ, không chỉ đóng cờ closed.
+67. Chú thích Paper phải có owner thuộc đúng block layout. PDF render riêng có thể hiển thị đúng trong khi DWG native gom chữ sang một layout. Đối chiếu owner của chữ và dóng với layout thực, in thử một tờ, rồi kiểm đủ tờ. Cụm đối tượng cắt ranh tờ cần nhãn ở cả hai phần giao với viewport, không chỉ khi toàn cụm nằm trong một đoạn.
+68. Khi in bằng Core Console, dùng tên DXFOUT/PDF trung gian mới cho từng lượt. DXFOUT hỏi độ chính xác trước, nên chèn Yes sau tên tệp cũ có thể làm lệch prompt và hủy lệnh. Lưu marker từng tờ, kiểm 1 trang/tệp và khổ giấy; trình điều khiển PDF có thể làm tròn MediaBox theo point, chỉ cắt phần lề thừa để khôi phục khổ chính xác, không scale hình học.
