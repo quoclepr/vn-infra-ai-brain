@@ -134,3 +134,8 @@
 
 ### R. Kiểm tra phiên bản tiêu chuẩn tại ngày lập hồ sơ — bổ sung 06/12/2026
 59. **Danh mục đầu bài có thể chứa tiêu chuẩn đã bị thay thế.** VSQI xác nhận TCVN 9398:2026 được công bố theo QĐ 3843/QĐ-BKHCN ngày 19/09/2026 và thay bản 2012; TCVN 9401:2024 là bản hiện hành về GNSS. Khi đầu bài vừa ghi bản cũ vừa yêu cầu chỉ dùng tiêu chuẩn hiện hành, đối chiếu danh mục chính thức, thông báo việc hiệu chỉnh và ghi đúng bản áp dụng trong hồ sơ; lưu dấu vết kiểm chứng riêng. Cập nhật đồng thời bảng pháp lý và hướng dẫn chuyên ngành để tránh tái dùng danh mục cũ. Nguồn: [VSQI — TCVN 9398:2026](https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+9398%3A2026), [VSQI — TCVN 9401:2024](https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+9401%3A2024).
+
+### S. Kiểm tra hình học vạch sơn khi chuẩn hóa layer — bổ sung 06/12/2026
+
+60. Sau khi gộp layer, đối chiếu lại `const_width`, màu, hình kín và vai trò đối tượng với bản nguồn. Dải sơn tính theo chiều dài nét thực nhân bề rộng; đường bao kín dải phân cách không mặc nhiên là một mặt sơn kín. Lớp tô phụ, hatch và dòng tổng phải có cờ loại khỏi phép cộng khối lượng để tránh tính hai lần.
+61. Polyline kín chỉ chứng minh đã khép hình. Kiểm tra số đỉnh, diện tích gần suy biến và ảnh chi tiết trước khi xác nhận ký hiệu mũi tên đúng quy chuẩn. Khi DXF và BOQ khác nhau, giữ hai cột đo/tham chiếu và chênh lệch; không sửa hình hoặc ép tổng cho khớp. Ghi các đường bao chưa xác nhận vai trò thành dòng chờ, không thay dữ liệu thiếu bằng 0.
