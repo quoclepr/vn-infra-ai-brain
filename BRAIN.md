@@ -101,6 +101,7 @@ Luôn kết thúc mỗi bước chuyên môn chính bằng **3 dòng bàn giao**
 | :--- | :--- |
 | [prompts/AI1_THUC_THI.md](prompts/AI1_THUC_THI.md) | System Prompt chuẩn cho AI 1 (Thực thi) |
 | [prompts/AI2_QA_AUDITOR.md](prompts/AI2_QA_AUDITOR.md) | System Prompt chuẩn cho AI 2 (QA Auditor 5 lớp) |
+| [prompts/AI3_QC_AUDIT.md](prompts/AI3_QC_AUDIT.md) | System Prompt chuẩn cho AI 3 (QC Audit nghiệm thu & kiểm soát phát hành 6 cổng) |
 | [prompts/HANDOFF_VA_PHIEN_LAM_VIEC.md](prompts/HANDOFF_VA_PHIEN_LAM_VIEC.md) | Lệnh mở phiên, phiếu kiểm tra độc lập 2 phần (chống chép AI 1) & mẫu bàn giao đa AI |
 | [knowledge/01_phap_ly_tieu_chuan_thiet_ke_duong.md](knowledge/01_phap_ly_tieu_chuan_thiet_ke_duong.md) | Pháp lý, TCVN/QCVN, Hình học, Thủy văn, Áo đường |
 | [knowledge/02_tdt_autocad_ban_ve_tcvn.md](knowledge/02_tdt_autocad_ban_ve_tcvn.md) | TDT VNRoad CAD 2024, TN `1000/1000`, QCVN 41:2024, `KTALL`, QA hình thức & TCVN |
