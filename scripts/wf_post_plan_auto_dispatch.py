@@ -1,3 +1,4 @@
+import tempfile
 import asyncio
 # -*- coding: utf-8 -*-
 """
@@ -211,11 +212,68 @@ async def run_worker_with_ckpt(t):
     if rname in ckpt["workers"]:
         log(f"[RESUME] Bỏ qua {rname} (đã có trong checkpoint)")
         return ckpt["workers"][rname]
-    res = await agent(role=rname, prompt=t["prompt"], schema=WORKER_SCHEMA)
+    res = await checkpointed_agent(f"worker:{rname}", role=rname, prompt=t["prompt"], schema=WORKER_SCHEMA)
     ckpt["workers"][rname] = res
     save_ckpt()
     log(f"[{rname}] {res['status']} | {res['key_numbers']}")
     return res
+
+
+def save_ckpt():
+    root = Path(project_dir).resolve() / "02_DRAFT"
+    root.mkdir(parents=True, exist_ok=True)
+    ckpt_target = root / "workflow_checkpoint.json"
+    if ckpt_target.is_symlink():
+        raise ValueError("Checkpoint khong duoc la symlink.")
+    fd, temporary = tempfile.mkstemp(prefix=".checkpoint-", suffix=".json", dir=str(root))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            json.dump(ckpt, stream, ensure_ascii=False, indent=2)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, str(ckpt_target))
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+async def checkpointed_agent(step, *, repair=False, timeout_s=180, **request):
+    calls = ckpt.setdefault("agent_steps", {})
+    previous = calls.get(step, {})
+
+    if previous.get("state") == "DONE":
+        return previous["result"]
+
+    if repair:
+        if previous:
+            raise RuntimeError(
+                "[CAN BO SUNG] Luot sua chua ro ket qua; xac minh truoc khi goi lai."
+            )
+        if "heal_rounds_used" not in ckpt and any(
+            str(key).startswith("Auto-Heal_") for key in ckpt.get("workers", {})
+        ):
+            raise RuntimeError(
+                "[CAN BO SUNG] Checkpoint cu chua xac dinh duoc so luot sua da dung."
+            )
+        used = int(ckpt.get("heal_rounds_used", 0))
+        if used >= MAX_HEAL_ROUNDS:
+            raise RuntimeError("Da het toi da 2 luot sua.")
+        ckpt["heal_rounds_used"] = used + 1
+
+    calls[step] = {"state": "RUNNING", "role": request.get("role", step)}
+    save_ckpt()
+
+    try:
+        result = await asyncio.wait_for(agent(**request), timeout=timeout_s)
+    except BaseException as error:
+        calls[step].update(state="INTERRUPTED", error=type(error).__name__)
+        save_ckpt()
+        raise
+
+    calls[step].update(state="DONE", result=result)
+    save_ckpt()
+    return result
+
 
 async def _wrapped_flow():
     worker_results = await pipeline(tasks, run_worker_with_ckpt)
@@ -229,7 +287,7 @@ async def _wrapped_flow():
             f"Kết quả tác tử AI 1:\n{json.dumps(worker_results, ensure_ascii=False, indent=2)}\n"
             "Kiểm tra chéo 5 lớp, tách riêng p1_diff khỏi total_diff, gắn [CAN BO SUNG] cho mục thiếu."
         )
-        qa_res = await agent(role=f"QA Auditor Vòng {heal_round}", prompt=qa_prompt, schema=QA_SCHEMA)
+        qa_res = await checkpointed_agent(f"qa:{heal_round}", role=f"QA Auditor Vòng {heal_round}", prompt=qa_prompt, schema=QA_SCHEMA)
         ckpt["qa_rounds"].append({"round": heal_round, "qa": qa_res})
         save_ckpt()
         log(f"QA Vòng {heal_round}: RED={qa_res['red_count']}, ORANGE={qa_res['orange_count']}, P1={qa_res['p1_diff']}, TỔNG={qa_res['total_diff']}")
@@ -261,4 +319,12 @@ async def _wrapped_flow():
         "qa_summary": qa_res,
     }, ensure_ascii=False, indent=2))
 
-asyncio.run(_wrapped_flow())
+_run_async_flow(_wrapped_flow())
+
+
+def _run_async_flow(coro):
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return asyncio.run(coro)
+    return asyncio.ensure_future(coro)
