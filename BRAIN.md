@@ -103,6 +103,7 @@ Luôn kết thúc mỗi bước chuyên môn chính bằng **3 dòng bàn giao**
 | [knowledge/07_da_linh_vuc_khao_sat_pmo_cad_mcp.md](knowledge/07_da_linh_vuc_khao_sat_pmo_cad_mcp.md) | Mở rộng 6 lĩnh vực (`DD, GT, TL, HT, EL, QH`), Khảo sát ĐH (`KS`), CAD MCP & Điều hành PMO Stage-Gate |
 | [knowledge/08_quy_trinh_thiet_ke_cong_trinh_dan_dung.md](knowledge/08_quy_trinh_thiet_ke_cong_trinh_dan_dung.md) | **Nhánh Dân dụng (`DD`, đơn vị `mm`):** Pháp lý `01/07/2026`, PCCC (`NĐ 105/2025`, `347/2026`), QCVN/TCVN `DD`, 5 bộ môn, BIM `QĐ 1986`, QC & biểu mẫu |
 | [knowledge/09_kiem_toan_he_so_chi_phi_bao_hiem.md](knowledge/09_kiem_toan_he_so_chi_phi_bao_hiem.md) | Kiểm toán tỷ lệ/nội suy, bảo hiểm, kiểm nguồn và đồng bộ Excel–PDF–báo cáo; sổ nguồn tra cứu 10/12/2026 |
+| [knowledge/10_phan_loai_quy_trinh_theo_du_an.md](knowledge/10_phan_loai_quy_trinh_theo_du_an.md) | **Phân loại quy trình chuẩn (`QT-PL-01`):** Ma trận 5 nhóm lĩnh vực (`GT, DD, EL/HT, TL, QH/KS`) × 4 quy trình nhiệm vụ (`BCĐX, TKBVTC, THẨM TRA, QH`) |
 | [resources/](resources/) | Mẫu chuẩn JSON Bắc Nam/BCKTKT 2026, bộ mẫu bảng & thư viện TDT 2026, checklist thiết kế GT & `GEMINI_template.md` |
 | [scripts/](scripts/) | 6 script Python: kiểm toán BOQ, tự sửa bán kính cong, kiểm toán 6 lớp tuyến/BOQ, MCA, khởi tạo bộ não & sao lưu |
 | [tests/](tests/) | Bộ kiểm thử hồi quy (`unittest`): bảo vệ bí mật dữ liệu & tự sửa/kiểm toán kỹ thuật |
