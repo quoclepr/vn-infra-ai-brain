@@ -51,6 +51,7 @@
 
 ---
 
-## Phần 3. Quy Tắc Khởi Động Nhanh Đầu Mỗi Phiên
-Khi mở một công trình mới, AI tự động xác nhận ngay dòng đầu tiên:
-> **`[Phân loại dự án]: Nhóm <GT / DD / EL-HT / TL / QH-KS> | Quy trình: <BCĐX / TKBVTC / THẨM TRA / QUY HOẠCH> | Đơn vị CAD: <m / mm> | Vùng lương: <Vùng II / Vùng III Khánh Hòa>`**
+## Phần 3. Quy Tắc Khởi Động & Tự Động Phân Việc Đa Tác Tử
+1. **Đầu phiên (Auto-Routing):** Chạy `python "D:\CLAUDE\vn-infra-ai-brain\scripts\project_workflow_router.py" "<THU_MUC_DU_AN>"` để tự nhận diện loại dự án, tạo `WORKFLOW_CONFIG.json`, `GEMINI.md` và `RUN_PIPELINE.ps1`, đồng thời xác nhận ngay dòng đầu tiên:
+   > **`[Phân loại dự án]: Nhóm <GT / DD / EL-HT / TL / QH-KS> | Quy trình: <BCDX / TKBVTC / THAM_TRA / QUY_HOACH> | Đơn vị CAD: <m / mm> | Vùng lương: <Vùng II / Vùng III Khánh Hòa>`**
+2. **Sau khi Kỹ sư chốt phương án (Auto-Dispatch):** Ngay khi người dùng xác nhận chốt phương án, AI chủ trì **tự động gọi `run_workflow`** với `ScriptPath = "D:/CLAUDE/vn-infra-ai-brain/scripts/wf_post_plan_auto_dispatch.py"` để các tác tử tự phân việc song song (`CAD & BOQ` + `Dự toán Excel` + `Thuyết minh/Tờ trình`), kiểm toán chéo 5 lớp qua `AI 2 QA Auditor`, tự sửa (`Auto-Heal`) nếu còn lỗi 🔴/🟠 và đóng gói trình Kỹ sư duyệt.
