@@ -35,7 +35,15 @@ TT-DT-06,Dự toán - Đơn giá,Chung,Kiểm tra báo giá thiết bị/vật t
 TT-DT-07,Dự toán - Đơn giá,Chung,Kiểm tra đơn giá nhân công và giá ca máy theo quyết định công bố của UBND tỉnh,ChatGPT,P1,Thông tư 36/2026/TT-BXD & VBHN 35/VBHN-BXD (đo bóc khối lượng)
 TT-DT-08,Dự toán - Chi phí đuôi,Chung,"Kiểm tra tỷ lệ % chi phí gián tiếp, thu nhập chịu thuế tính trước theo đúng loại công trình",Claude + ChatGPT,P1,Thông tư 36/2026/TT-BXD (cập nhật TT 11/2021 & TT 60/2025/TT-BXD)
 TT-DT-09,Dự toán - Chi phí đuôi,Chung,"Kiểm tra thuế suất GTGT áp dụng cho xây lắp, thiết bị và dịch vụ tư vấn",ChatGPT,P1,Luật Thuế GTGT hiện hành
-TT-DT-10,Dự toán - Tổng hợp,Chung,"Kiểm tra nội suy tỷ lệ chi phí QLDA, tư vấn thiết kế, thẩm tra, giám sát theo quy mô",Claude,P2,Thông tư 38/2026/TT-BXD (định mức xây dựng mới; TT 37/2026/TT-BNNMT cho thủy lợi)
+TT-DT-10,Dự toán - Tổng hợp,Chung,Chọn đúng bảng loại công trình và miền quy mô; chỉ nội suy giữa hai mốc bao quanh; kiểm cơ sở chi phí và điều kiện hệ số,Claude,P2,TT 38/2026/TT-BXD Phụ lục VIII; knowledge/09_kiem_toan_he_so_chi_phi_bao_hiem.md
 TT-DT-11,Dự toán - Tổng hợp,Chung,Kiểm tra chi phí dự phòng khối lượng phát sinh và dự phòng trượt giá,Claude + Gemini,P2,NĐ 206/2026/NĐ-CP & TT 36/2026/TT-BXD
 TT-DT-12,Dự toán - Tổng hợp,Chung,Đối chiếu Tổng dự toán sau thẩm tra không vượt Tổng mức đầu tư đã phê duyệt,Gemini,P1,"NĐ 206/2026/NĐ-CP"
 TT-DT-13,Dự toán - Báo cáo,Chung,Xuất Bảng tổng hợp giá trị tăng/giảm sau thẩm tra và dự thảo Báo cáo kết quả thẩm tra,ChatGPT + Gemini,P2,NĐ 217/2026/NĐ-CP & NĐ 206/2026/NĐ-CP
+TT-DT-14,Dự toán - Kiểm toán chi phí,Chung,Chọn nhánh BCKTKT đầu tư hoặc sửa chữa nhằm mục đích bảo trì nhóm C; ghi bảng dòng cột và revision,Người lập + Người kiểm,P1,TT 38/2026/TT-BXD Phụ lục VIII Bảng 2.4 và 2.5
+TT-DT-15,Dự toán - Kiểm toán chi phí,Chung,Kiểm hệ số thẩm tra BCKTKT theo phạm vi thuê; tách tỷ lệ cơ bản với hệ số điều chỉnh và thuế,Người lập + Người kiểm,P1,TT 38/2026/TT-BXD Phụ lục VIII mục 4.4 và Bảng 2.19/2.20
+TT-DT-16,Dự toán - Kiểm toán chi phí,Chung,Kiểm nghĩa vụ mua bảo hiểm trước khi chọn phạm vi số tiền bảo hiểm và tỷ lệ; không mặc định 0.2% cho HTKT,Người lập + Người kiểm,P1,NĐ 67/2023/NĐ-CP được sửa bởi NĐ 220/2026/NĐ-CP; Điều 32/33/37 và Phụ lục III
+TT-DT-17,Dự toán - Kiểm toán chi phí,Chung,Phân biệt phần trăm với phần nghìn; kiểm nhánh thiết bị dưới 50% hay từ 50% và VAT phí bảo hiểm theo ngày áp dụng,Người lập + Người kiểm,P1,NĐ 220/2026/NĐ-CP Phụ lục III; chính sách thuế áp dụng
+TT-DT-18,Dự toán - Kiểm toán chi phí,Chung,Đối chiếu hash revision và dữ liệu đang dùng khi có file đổi trong lúc kiểm; không coi cache XLS là đã tính lại,Người lập + Người kiểm,P1,QT-CP-BH-01 mục 5
+TT-DT-19,Dự toán - Kiểm toán chi phí,Chung,PDF hiện đầy đủ dòng cấu thành tổng; Word phụ lục và bảng tăng giảm khớp Excel cùng revision,Người lập + Người kiểm,P1,QT-CP-BH-01 mục 5
+TT-DT-20,Dự toán - Kiểm toán chi phí,Chung,Kiểm đơn vị m2/tấn và phạm vi công tác trước khi chốt; không giữ sai đơn vị để bảo toàn tổng,Người lập + Người kiểm,P1,QT-CP-BH-01 mục 5
+TT-DT-21,Dự toán - Kiểm toán chi phí,Chung,Kiểm căn cứ dự phòng và kiểm toán độc lập; không tự dùng phần dư giữ trần hoặc ngưỡng dưới 5 tỷ làm kết luận,Người lập + Người kiểm,P1,QT-CP-BH-01 mục 4 và 5

@@ -23,6 +23,9 @@ Trước khi đọc tiêu chuẩn hoặc xuất sản phẩm, mọi AI **BẮT B
 ---
 
 ## 2. Nguyên Tắc Bất Biến (Áp Dụng Cho Mọi AI)
+
+**Khi lập thiết kế/dự toán hoặc thẩm tra các khoản tỷ lệ và bảo hiểm:** đọc [quy trình kiểm toán chi phí](knowledge/09_kiem_toan_he_so_chi_phi_bao_hiem.md); chọn bảng, cơ sở tính, thuế và điều kiện theo hồ sơ, không dùng tỷ lệ trong bộ nhớ làm giá trị mặc định.
+
 1. **Làm thẳng vào việc:** Khi đầu bài đã rõ, đi thẳng vào phân tích, tính toán bằng Python và xuất sản phẩm kiểm tra được (Markdown, Excel, Word, Python/AutoLISP/DXF), không hỏi vòng vo.
 2. **Zero Hallucination (Trung thực tuyệt đối):**
    - Không bịa số hiệu văn bản pháp quy, tiêu chuẩn, hệ số định mức, tọa độ hay số liệu khảo sát.
@@ -99,6 +102,7 @@ Luôn kết thúc mỗi bước chuyên môn chính bằng **3 dòng bàn giao**
 | [knowledge/06_quy_trinh_thiet_ke_vach_son_bien_bao.md](knowledge/06_quy_trinh_thiet_ke_vach_son_bien_bao.md) | Cơ sở tiêu chuẩn, công cụ CAD/GIS, thiết kế vạch/biển, đo bóc và QA |
 | [knowledge/07_da_linh_vuc_khao_sat_pmo_cad_mcp.md](knowledge/07_da_linh_vuc_khao_sat_pmo_cad_mcp.md) | Mở rộng 6 lĩnh vực (`DD, GT, TL, HT, EL, QH`), Khảo sát ĐH (`KS`), CAD MCP & Điều hành PMO Stage-Gate |
 | [knowledge/08_quy_trinh_thiet_ke_cong_trinh_dan_dung.md](knowledge/08_quy_trinh_thiet_ke_cong_trinh_dan_dung.md) | **Nhánh Dân dụng (`DD`, đơn vị `mm`):** Pháp lý `01/07/2026`, PCCC (`NĐ 105/2025`, `347/2026`), QCVN/TCVN `DD`, 5 bộ môn, BIM `QĐ 1986`, QC & biểu mẫu |
+| [knowledge/09_kiem_toan_he_so_chi_phi_bao_hiem.md](knowledge/09_kiem_toan_he_so_chi_phi_bao_hiem.md) | Kiểm toán tỷ lệ/nội suy, bảo hiểm, kiểm nguồn và đồng bộ Excel–PDF–báo cáo; sổ nguồn tra cứu 10/12/2026 |
 | [resources/](resources/) | Mẫu chuẩn JSON Bắc Nam/BCKTKT 2026, bộ mẫu bảng & thư viện TDT 2026, checklist thiết kế GT & `GEMINI_template.md` |
 | [scripts/](scripts/) | 6 script Python: kiểm toán BOQ, tự sửa bán kính cong, kiểm toán 6 lớp tuyến/BOQ, MCA, khởi tạo bộ não & sao lưu |
 | [tests/](tests/) | Bộ kiểm thử hồi quy (`unittest`): bảo vệ bí mật dữ liệu & tự sửa/kiểm toán kỹ thuật |

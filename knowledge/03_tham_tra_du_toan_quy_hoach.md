@@ -2,6 +2,8 @@
 
 > **Mục đích:** Tài liệu huấn luyện chuyên sâu về thẩm tra hồ sơ thiết kế – dự toán (mẫu đơn vị thẩm tra / Mẫu số 11, MATY / Dự toán Bắc Nam), kiểm toán bẫy Excel 5 lớp QA Auditor, quy hoạch giao thông (cân bằng đất đai, ma trận MCA) và bài học thực chiến tích lũy.
 
+> **Kiểm toán chi phí khi thiết kế/thẩm tra — cập nhật 10/12/2026:** đọc [QT-CP-BH-01](09_kiem_toan_he_so_chi_phi_bao_hiem.md). Tách tỷ lệ tra bảng/nội suy với phí bảo hiểm, quyết toán; bảo toàn nguồn và đối chiếu đầu ra. Các nội dung chi phí tương ứng trong tài liệu này áp dụng cùng hướng dẫn cập nhật đó.
+
 ---
 
 # Kỹ Năng: Thẩm Tra Dự Án & Kiểm Toán Khối Lượng – Dự Toán

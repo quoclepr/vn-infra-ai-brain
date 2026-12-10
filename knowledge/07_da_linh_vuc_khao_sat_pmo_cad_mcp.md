@@ -2,6 +2,8 @@
 
 > **Mục đích:** Mở rộng bộ não dùng chung `vn-infra-ai-brain` từ hạ tầng giao thông sang đầy đủ **6 lĩnh vực thiết kế (`DD, GT, TL, HT, EL, QH`)**, **Khảo sát địa hình (`KS`)**, **cầu nối AutoCAD 2024 CAD MCP** và **tầng Điều hành dự án PMO theo Stage-Gate (`G0 → G4`)**.
 
+> **Kiểm toán chi phí khi thiết kế/thẩm tra — cập nhật 10/12/2026:** đọc [QT-CP-BH-01](09_kiem_toan_he_so_chi_phi_bao_hiem.md). Tách tỷ lệ tra bảng/nội suy với phí bảo hiểm, quyết toán; bảo toàn nguồn và đối chiếu đầu ra. Các nội dung chi phí tương ứng trong tài liệu này áp dụng cùng hướng dẫn cập nhật đó.
+
 ## 1. Mô hình phân vai 4 AI (Hub-and-Spoke)
 - **AI 0 — Gemini (PMO Orchestrator & QA Gate):** Đọc `prompts/AI0_GEMINI_PMO.md`, giữ nguồn chân lý dự án (`PROJECT_BRAIN.md`, `pmo_master_state.json`, `raid_log.csv`, `change_request_log.csv`), phân rã phiếu việc JSON, quản trị 5 cổng Stage-Gate (`G0 → G4`) và kiểm duyệt ảnh render PNG + số liệu.
 - **AI 1a — Antigravity & Claude Desktop (AutoCAD 2024 CAD MCP + Python):** Kết nối trực tiếp AutoCAD 2024 bản đầy đủ (`COM` / `autocad-mcp` + TDT VNRoad), đọc tệp gốc ở chế độ chỉ đọc, ghi bản nháp `_AI_DRAFT.dxf/.dwg`, đo bóc hình học và chạy các script kiểm chứng trong `scripts/`.
