@@ -1,3 +1,4 @@
+from pathlib import Path
 import tempfile
 import asyncio
 # -*- coding: utf-8 -*-
@@ -276,6 +277,7 @@ async def checkpointed_agent(step, *, repair=False, timeout_s=180, **request):
 
 
 async def _wrapped_flow():
+    _ensure_project_config_guard()
     worker_results = await pipeline(tasks, run_worker_with_ckpt)
 
     phase("3. Kiểm Toán Độc Lập 5 Lớp & Auto-Heal (Tối Đa 2 Vòng)")
@@ -302,7 +304,7 @@ async def _wrapped_flow():
             f"Vòng sửa {heal_round}/{MAX_HEAL_ROUNDS} cho {project_dir}.\n{COMMON_RULES}\n"
             f"Sửa lỗi RED/ORANGE:\n{json.dumps(qa_res['findings'], ensure_ascii=False, indent=2)}"
         )
-        fix_res = await agent(role=f"Auto-Heal Vòng {heal_round}", prompt=fix_prompt, schema=WORKER_SCHEMA)
+        fix_res = await checkpointed_agent(f"heal:{heal_round}", repair=True, role=f"Auto-Heal Vòng {heal_round}", prompt=fix_prompt, schema=WORKER_SCHEMA)
         ckpt["workers"][f"Auto-Heal_{heal_round}"] = fix_res
         save_ckpt()
 
@@ -319,12 +321,28 @@ async def _wrapped_flow():
         "qa_summary": qa_res,
     }, ensure_ascii=False, indent=2))
 
-_run_async_flow(_wrapped_flow())
-
-
 def _run_async_flow(coro):
     try:
         asyncio.get_running_loop()
     except RuntimeError:
         return asyncio.run(coro)
     return asyncio.ensure_future(coro)
+
+
+_run_async_flow(_wrapped_flow())
+
+
+
+
+
+def _ensure_project_config_guard():
+    missing_fields = []
+    for k in ("domain", "stage", "region"):
+        if not globals().get(k):
+            missing_fields.append(k)
+            globals()[k] = "CHUA_XAC_DINH"
+    if missing_fields and isinstance(globals().get("ckpt"), dict):
+        can_bo_sung = globals()["ckpt"].setdefault("can_bo_sung", [])
+        msg = f"[CAN BO SUNG] Thieu cau hinh du an ({', '.join(missing_fields)}); khong dung mac dinh DD/mm."
+        if msg not in can_bo_sung:
+            can_bo_sung.append(msg)
