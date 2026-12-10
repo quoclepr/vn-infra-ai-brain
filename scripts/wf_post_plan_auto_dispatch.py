@@ -54,8 +54,54 @@ if resume and os.path.exists(ckpt_path):
         ckpt.setdefault("qa_rounds", [])
 
 def save_ckpt():
-    with open(ckpt_path, "w", encoding="utf-8") as f:
-        json.dump(ckpt, f, ensure_ascii=False, indent=2)
+    root = Path(project_dir).resolve() / "02_DRAFT"
+    root.mkdir(parents=True, exist_ok=True)
+    ckpt_target = root / "workflow_checkpoint.json"
+    if ckpt_target.is_symlink():
+        raise ValueError("Checkpoint khong duoc la symlink.")
+    fd, temporary = tempfile.mkstemp(prefix=".checkpoint-", suffix=".json", dir=str(root))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            json.dump(ckpt, stream, ensure_ascii=False, indent=2)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, str(ckpt_target))
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+def _ensure_project_config_guard():
+    missing = []
+    for key in ("domain", "stage", "region"):
+        val = globals().get(key)
+        if not val or str(val).strip() in ("", "DD/mm", "CHUA_XAC_DINH"):
+            missing.append(key)
+            globals()[key] = "CHUA_XAC_DINH"
+    if not globals().get("standards"):
+        missing.append("standards")
+    if missing and isinstance(globals().get("ckpt"), dict):
+        cbs = globals()["ckpt"].setdefault("can_bo_sung", [])
+        msg = f"[CAN BO SUNG] Thieu cau hinh du an: {', '.join(missing)}"
+        if msg not in cbs:
+            cbs.append(msg)
+
+
+def _evaluate_verdict(qa_obj, preflight_obj):
+    cbs = []
+    if isinstance(globals().get("ckpt"), dict):
+        cbs.extend(globals()["ckpt"].get("can_bo_sung") or [])
+    if isinstance(preflight_obj, dict):
+        cbs.extend(preflight_obj.get("can_bo_sung") or [])
+    if isinstance(qa_obj, dict):
+        cbs.extend(qa_obj.get("can_bo_sung") or [])
+    red = int((qa_obj or {}).get("red_count", 1))
+    orange = int((qa_obj or {}).get("orange_count", 1))
+    pf_ok = (preflight_obj or {}).get("status") == "COMPLETED"
+    if red == 0 and orange == 0 and pf_ok and len(cbs) == 0:
+        return "DAT"
+    return "CHUA_DU_CO_SO_KET_LUAN"
+
 
 def run_local_python_preflight():
     results = {"excel_audits": [], "khao_sat_audits": [], "skipped": []}
@@ -220,24 +266,6 @@ async def run_worker_with_ckpt(t):
     return res
 
 
-def save_ckpt():
-    root = Path(project_dir).resolve() / "02_DRAFT"
-    root.mkdir(parents=True, exist_ok=True)
-    ckpt_target = root / "workflow_checkpoint.json"
-    if ckpt_target.is_symlink():
-        raise ValueError("Checkpoint khong duoc la symlink.")
-    fd, temporary = tempfile.mkstemp(prefix=".checkpoint-", suffix=".json", dir=str(root))
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as stream:
-            json.dump(ckpt, stream, ensure_ascii=False, indent=2)
-            stream.flush()
-            os.fsync(stream.fileno())
-        os.replace(temporary, str(ckpt_target))
-    finally:
-        if os.path.exists(temporary):
-            os.unlink(temporary)
-
-
 async def checkpointed_agent(step, *, repair=False, timeout_s=180, **request):
     calls = ckpt.setdefault("agent_steps", {})
     previous = calls.get(step, {})
@@ -292,9 +320,9 @@ async def _wrapped_flow():
         qa_res = await checkpointed_agent(f"qa:{heal_round}", role=f"QA Auditor Vòng {heal_round}", prompt=qa_prompt, schema=QA_SCHEMA)
         ckpt["qa_rounds"].append({"round": heal_round, "qa": qa_res})
         save_ckpt()
-        log(f"QA Vòng {heal_round}: RED={qa_res['red_count']}, ORANGE={qa_res['orange_count']}, P1={qa_res['p1_diff']}, TỔNG={qa_res['total_diff']}")
+        log(f"QA Vòng {heal_round}: RED={qa_res.get('red_count', 'CHUA_XAC_DINH')}, ORANGE={qa_res.get('orange_count', 'CHUA_XAC_DINH')}, P1={qa_res.get('p1_diff', 'CHUA_XAC_DINH')}, TỔNG={qa_res.get('total_diff', 'CHUA_XAC_DINH')}")
 
-        if qa_res["red_count"] == 0 and qa_res["orange_count"] == 0:
+        if int(qa_res.get("red_count", 1) or 1) == 0 and int(qa_res.get("orange_count", 1) or 1) == 0:
             break
         if heal_round >= MAX_HEAL_ROUNDS:
             log(f"Đạt giới hạn tối đa {MAX_HEAL_ROUNDS} vòng sửa — dừng để Kỹ sư xem xét.")
@@ -302,7 +330,7 @@ async def _wrapped_flow():
 
         fix_prompt = (
             f"Vòng sửa {heal_round}/{MAX_HEAL_ROUNDS} cho {project_dir}.\n{COMMON_RULES}\n"
-            f"Sửa lỗi RED/ORANGE:\n{json.dumps(qa_res['findings'], ensure_ascii=False, indent=2)}"
+            f"Sửa lỗi RED/ORANGE:\n{json.dumps(qa_res.get("findings", []), ensure_ascii=False, indent=2)}"
         )
         fix_res = await checkpointed_agent(f"heal:{heal_round}", repair=True, role=f"Auto-Heal Vòng {heal_round}", prompt=fix_prompt, schema=WORKER_SCHEMA)
         ckpt["workers"][f"Auto-Heal_{heal_round}"] = fix_res
@@ -335,14 +363,3 @@ _run_async_flow(_wrapped_flow())
 
 
 
-def _ensure_project_config_guard():
-    missing_fields = []
-    for k in ("domain", "stage", "region"):
-        if not globals().get(k):
-            missing_fields.append(k)
-            globals()[k] = "CHUA_XAC_DINH"
-    if missing_fields and isinstance(globals().get("ckpt"), dict):
-        can_bo_sung = globals()["ckpt"].setdefault("can_bo_sung", [])
-        msg = f"[CAN BO SUNG] Thieu cau hinh du an ({', '.join(missing_fields)}); khong dung mac dinh DD/mm."
-        if msg not in can_bo_sung:
-            can_bo_sung.append(msg)
