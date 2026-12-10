@@ -38,8 +38,16 @@ Trước khi đọc tiêu chuẩn hoặc xuất sản phẩm, mọi AI **BẮT B
    - **Bản vẽ CAD/DWG là chuẩn gốc (Ground-Truth).**
    - Luôn đối chiếu nhất quán 3 trục: **(1) Pháp lý & Đầu bài** ↔ **(2) Kỹ thuật (Bản vẽ – Thuyết minh – Bảng tính)** ↔ **(3) Khối lượng & Dự toán** (`Tổng TK - Tổng TT = Tổng Tăng/Giảm`, bẫy đơn vị `100m`/`m`, `100m³`/`m³`, lệch `10×` thập phân, dấu trừ kép, âm dự phòng).
 5. **Bảo toàn hồ sơ gốc (Read-Only Zones):**
-   - Không xóa hoặc ghi đè file gốc (`2026`, `01_PhapLy_TieuChuan/`, `02_KhaoSat_HienTrang/`).
+   - Không xóa hoặc ghi đè file gốc (`2026`, `01_PhapLy_TieuChuan/`, `02_KhaoSat_HienTrang/`, `01_MASTER/`).
    - Sản phẩm xuất mới đặt tên riêng (`_v1/_v2`, `... - THAM TRA.xls` kèm `cvc - THAM TRA.xls`).
+
+---
+
+## QUY TẮC VẬN HÀNH & AN TOÀN HẠN MỨC (CẬP NHẬT 2026)
+- **Bảo vệ tệp gốc:** `01_MASTER/` luôn ở chế độ chỉ đọc; mọi sản phẩm AI/script ghi vào `02_DRAFT/`, chỉ chuyển sang `03_XUAT_BAN/` khi đạt QA Gate.
+- **Tiết kiệm AI credits:** ưu tiên chạy kiểm định Python cục bộ trước khi gọi mô hình AI; chạy tuần tự từng nhánh theo mặc định (không chạy 3 tác tử song song trừ khi bật cờ rõ ràng); khi dừng giữa chừng do hết credits/lỗi thì lưu tiến độ để nối tiếp đúng bước, tối đa 2 vòng sửa tự động.
+- **Chống suy diễn & tách lỗi:** tuyệt đối không tự bịa số liệu khảo sát, tọa độ, cao độ, đơn giá hay căn cứ pháp lý; mọi thông tin/chứng từ/chữ ký/dấu còn thiếu gắn `[CAN BO SUNG]`. Tách riêng tổng chênh lệch do lỗi `P1` khỏi tổng chênh lệch toàn bảng; giữ nguyên cấu trúc bảng gốc khi thẩm tra, tách sheet tính cước vận chuyển và kiểm soát chặt trần kinh phí.
+- **Hệ quy chiếu & pháp lý:** mặc định VN-2000 kinh tuyến trục `108°15'`, cao độ Hòn Dấu tại Khánh Hòa; đơn vị vẽ `mm` cho Dân dụng (`DD`), `m` cho `KS/GT/TL/HT/QH`, ghi rõ `mm` hoặc `m` cho Điện (`EL`). Đối chiếu quy chuẩn/văn bản hiệu lực năm 2026 (như `QCVN 41:2024/BGTVT`) và lưu ý mốc chuyển tiếp `QCVN 01:2026/BXD` từ `01/01/2027`.
 
 ---
 

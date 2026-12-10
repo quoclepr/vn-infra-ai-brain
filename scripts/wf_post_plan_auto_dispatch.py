@@ -1,18 +1,28 @@
+import asyncio
 # -*- coding: utf-8 -*-
 """
 wf_post_plan_auto_dispatch.py — Antigravity Dynamic Workflow (run_workflow).
-Tự động phân việc đa tác tử (CAD/BOQ + Dự toán + Thuyết minh/Tờ trình -> AI 2 QA 5 lớp
--> Auto-Heal nếu còn RED/ORANGE -> Trình Kỹ sư duyệt) ngay sau khi chốt phương án.
-
-Args:
-  project_dir (str): Thư mục gốc dự án (chứa WORKFLOW_CONFIG.json / GEMINI.md).
-  approved_plan (str): Tóm tắt hoặc đường dẫn file phương án đã chốt.
+Cơ chế tiết kiệm hạn mức & an toàn hồ sơ:
+1. Bảo toàn tuyệt đối 01_MASTER/ (Read-Only).
+2. Python Preflight cục bộ (chạy thực tế audit_boq_excel.py & khao_sat_validator.py)
+   trước khi gọi tác tử AI, lưu kết quả vào 02_DRAFT/workflow_checkpoint.json.
+3. Chạy tuần tự mặc định (pipeline) để tránh HTTP 429 RESOURCE_EXHAUSTED.
+4. Lưu điểm nối tiếp (02_DRAFT/workflow_checkpoint.json) khi dừng giữa chừng.
+5. Vòng Auto-Heal tối đa 2 vòng (MAX_HEAL_ROUNDS = 2).
+6. Tách riêng chênh lệch lỗi P1 khỏi tổng chênh lệch toàn bảng; gắn [CAN BO SUNG] cho mọi thiếu sót.
 """
+import glob
 import json
 import os
+import subprocess
+import sys
+
+MAX_HEAL_ROUNDS = 2
+BRAIN_SCRIPTS_DIR = r"D:\CLAUDE\vn-infra-ai-brain\scripts"
 
 project_dir = args.get("project_dir", "")
 approved_plan = args.get("approved_plan", "Theo phương án mới nhất đã chốt trong GEMINI.md / 02_DRAFT.")
+resume = bool(args.get("resume", True))
 
 if not project_dir or not os.path.isdir(project_dir):
     raise ValueError(f"Thư mục dự án không hợp lệ: {project_dir}")
@@ -29,10 +39,77 @@ cad_unit = cfg.get("cad_unit", "mm (Tổng MB: m)")
 region = cfg.get("region", "Vùng III (Khánh Hòa - QĐ 646)")
 standards = ", ".join(cfg.get("standards", []))
 
-phase("1. Khóa Cấu Hình & Phân Công Bộ Môn")
-log(f"Dự án: {project_dir}")
-log(f"Phân loại: {domain} | {stage} | Đơn vị CAD: {cad_unit} | {region}")
-log(f"Phương án chốt: {approved_plan}")
+draft_dir = os.path.join(project_dir, "02_DRAFT")
+os.makedirs(draft_dir, exist_ok=True)
+ckpt_path = os.path.join(draft_dir, "workflow_checkpoint.json")
+ckpt = {"preflight": {}, "workers": {}, "qa_rounds": []}
+if resume and os.path.exists(ckpt_path):
+    with open(ckpt_path, "r", encoding="utf-8") as f:
+        loaded = json.load(f)
+        ckpt.update(loaded)
+        ckpt.setdefault("preflight", {})
+        ckpt.setdefault("workers", {})
+        ckpt.setdefault("qa_rounds", [])
+
+def save_ckpt():
+    with open(ckpt_path, "w", encoding="utf-8") as f:
+        json.dump(ckpt, f, ensure_ascii=False, indent=2)
+
+def run_local_python_preflight():
+    results = {"excel_audits": [], "khao_sat_audits": [], "skipped": []}
+    audit_script = os.path.join(BRAIN_SCRIPTS_DIR, "audit_boq_excel.py")
+    ks_script = os.path.join(BRAIN_SCRIPTS_DIR, "khao_sat_validator.py")
+
+    if os.path.exists(audit_script):
+        xlsx_files = [
+            p for p in glob.glob(os.path.join(project_dir, "**", "*.xlsx"), recursive=True)
+            if not os.path.basename(p).startswith("~$")
+        ][:5]
+        for xf in xlsx_files:
+            proc = subprocess.run(
+                [sys.executable, audit_script, xf, "--max-items", "15"],
+                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60
+            )
+            results["excel_audits"].append({
+                "file": xf,
+                "returncode": proc.returncode,
+                "output_tail": (proc.stdout or proc.stderr)[-1500:],
+            })
+    else:
+        results["skipped"].append("audit_boq_excel.py không tồn tại")
+
+    if os.path.exists(ks_script):
+        csv_files = [
+            p for p in glob.glob(os.path.join(project_dir, "**", "*.csv"), recursive=True)
+            if any(k in os.path.basename(p).lower() for k in ("diem_do", "khao_sat", "survey", "ks_"))
+        ][:3]
+        for idx, cf in enumerate(csv_files, 1):
+            out_json = os.path.join(draft_dir, f"preflight_ks_{idx}.json")
+            proc = subprocess.run(
+                [sys.executable, ks_script, "--input", cf, "--out", out_json],
+                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60
+            )
+            results["khao_sat_audits"].append({
+                "file": cf,
+                "out_json": out_json,
+                "returncode": proc.returncode,
+                "output_tail": (proc.stdout or proc.stderr)[-1000:],
+            })
+    else:
+        results["skipped"].append("khao_sat_validator.py không tồn tại")
+
+    return results
+
+phase("1. Python Preflight Cục Bộ & Khóa Cấu Hình")
+log(f"Dự án: {project_dir} | {domain} | {stage} | {region}")
+if not ckpt["preflight"] or not resume:
+    ckpt["preflight"] = run_local_python_preflight()
+    save_ckpt()
+else:
+    log("[RESUME] Dùng lại kết quả Python preflight đã lưu trong checkpoint.")
+log(f"Preflight xong: {len(ckpt['preflight'].get('excel_audits', []))} Excel, {len(ckpt['preflight'].get('khao_sat_audits', []))} CSV khảo sát.")
+
+preflight_summary = json.dumps(ckpt["preflight"], ensure_ascii=False)[:4000]
 
 WORKER_SCHEMA = {
     "type": "object",
@@ -41,9 +118,10 @@ WORKER_SCHEMA = {
         "status": {"type": "string"},
         "outputs": {"type": "array", "items": {"type": "string"}},
         "key_numbers": {"type": "string"},
+        "can_bo_sung": {"type": "array", "items": {"type": "string"}},
         "open_items": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["role", "status", "outputs", "key_numbers"],
+    "required": ["role", "status", "outputs", "key_numbers", "can_bo_sung"],
 }
 
 QA_SCHEMA = {
@@ -52,11 +130,20 @@ QA_SCHEMA = {
         "red_count": {"type": "integer"},
         "orange_count": {"type": "integer"},
         "yellow_count": {"type": "integer"},
+        "p1_diff": {"type": "string"},
+        "total_diff": {"type": "string"},
+        "can_bo_sung": {"type": "array", "items": {"type": "string"}},
         "findings": {"type": "array", "items": {"type": "string"}},
         "verdict": {"type": "string"},
     },
-    "required": ["red_count", "orange_count", "yellow_count", "findings", "verdict"],
+    "required": ["red_count", "orange_count", "yellow_count", "p1_diff", "total_diff", "can_bo_sung", "findings", "verdict"],
 }
+
+COMMON_RULES = (
+    "QUY TẮC BẮT BUỘC: (1) TUYỆT ĐỐI KHÔNG sửa đè 01_MASTER/ hoặc file gốc; chỉ ghi vào 02_DRAFT/ hoặc bản sao; "
+    "(2) Tách riêng chênh lệch lỗi P1 khỏi tổng chênh lệch toàn bảng; "
+    "(3) Gắn nhãn [CAN BO SUNG] cho mọi dữ liệu/chứng từ/chữ ký/dấu còn thiếu (điền vào trường can_bo_sung)."
+)
 
 if stage == "THAM_TRA":
     tasks = [
@@ -64,30 +151,27 @@ if stage == "THAM_TRA":
             "role": "CAD & Ground-Truth Auditor",
             "prompt": (
                 f"Dự án THẨM TRA: {project_dir} ({domain} | {stage} | CAD unit: {cad_unit}).\n"
-                f"Phạm vi: {approved_plan}\n"
-                "NGUYÊN TẮC: KHÔNG sửa đè file gốc.\n"
-                "Nhiệm vụ: Kiểm tra bản vẽ PDF/DWG gốc (quy cách TCVN, tuyến/đường ống/kết cấu, bảng khối lượng trên bản vẽ) "
-                "và ghi nhận các sai khác hoặc điểm cần làm rõ so với thuyết minh/dự toán."
+                f"Phạm vi: {approved_plan}\n{COMMON_RULES}\n"
+                "Nhiệm vụ: Đối chiếu bản vẽ PDF/DWG gốc với thuyết minh/dự toán; ghi nhận sai khác & [CAN BO SUNG]."
             ),
         },
         {
             "role": "BOQ & Estimate Auditor",
             "prompt": (
                 f"Dự án THẨM TRA: {project_dir} ({domain} | {stage} | {region}).\n"
-                f"Phạm vi: {approved_plan}\n"
-                "NGUYÊN TẮC: KHÔNG sửa đè file gốc.\n"
-                "Nhiệm vụ: Dùng Python đọc kiểm toàn bộ file Excel dự toán & THKP gốc: kiểm tra công thức, "
-                "bẫy đơn vị (100m/100m3), vùng lương QĐ 646, hệ số PL VIII TT 38/2026, bảo hiểm VAT 10% (NĐ 220/2026), "
-                "dự phòng âm hoặc cứng. Ghi rõ các con số phát hiện."
+                f"Phạm vi: {approved_plan}\n{COMMON_RULES}\n"
+                f"Kết quả Python Preflight cục bộ:\n{preflight_summary}\n\n"
+                "Nhiệm vụ: Kiểm toán Excel dự toán & THKP giữ nguyên cấu trúc bảng gốc, tách sheet cước VC nếu cần, "
+                "kiểm bẫy 100m/100m3, QĐ 646, PL VIII TT 38/2026, bảo hiểm VAT 10% (NĐ 220/2026). "
+                "Tách riêng chênh lệch lỗi P1 khỏi tổng chênh lệch toàn bảng."
             ),
         },
         {
             "role": "Legal & Report Auditor",
             "prompt": (
                 f"Dự án THẨM TRA: {project_dir} ({domain} | {stage} | Tiêu chuẩn: {standards}).\n"
-                f"Phạm vi: {approved_plan}\n"
-                "Nhiệm vụ: Kiểm đếm pháp lý trong Thuyết minh & Báo cáo thẩm tra hiện có (cấm NĐ 10/2021, TT 11-13/2021, "
-                "TCVN hết hiệu lực), kiểm tra cấu trúc báo cáo thẩm tra và tổng hợp tồn tại phân cấp Đỏ/Cam/Vàng."
+                f"Phạm vi: {approved_plan}\n{COMMON_RULES}\n"
+                "Nhiệm vụ: Kiểm đếm pháp lý, rà văn bản hết hiệu lực, kiểm tra chữ ký/dấu ([CAN BO SUNG] nếu thiếu) và phân cấp Đỏ/Cam/Vàng."
             ),
         },
     ]
@@ -97,75 +181,84 @@ else:
             "role": "CAD & BOQ Engineer",
             "prompt": (
                 f"Dự án: {project_dir} ({domain} | {stage} | CAD unit: {cad_unit}).\n"
-                f"Phương án đã chốt: {approved_plan}\n"
-                "Nhiệm vụ: (1) Cập nhật bản vẽ CAD/DXF theo đúng phương án chốt (không đè file gốc 01_MASTER), "
-                "(2) Chạy Python bóc lại khối lượng chuẩn xác từ hình học DXF/DWG, "
-                "(3) Xuất ảnh/PDF kiểm tra trực quan không đè chữ."
+                f"Phương án chốt: {approved_plan}\n{COMMON_RULES}\n"
+                f"Kết quả Python Preflight cục bộ:\n{preflight_summary}\n\n"
+                "Nhiệm vụ: Cập nhật bản vẽ (vào 02_DRAFT/ hoặc bản mới), chạy Python bóc khối lượng từ DXF/DWG."
             ),
         },
         {
             "role": "Cost & Estimate Engineer",
             "prompt": (
                 f"Dự án: {project_dir} ({domain} | {stage} | {region}).\n"
-                f"Phương án đã chốt: {approved_plan}\n"
-                "Nhiệm vụ: (1) Cập nhật bảng khối lượng & dự toán Excel/Bắc Nam theo đúng TT 36-38/2026/TT-BXD, "
-                "QĐ 646/QĐ-SXD, kiểm tra nội suy PL VIII & bảo hiểm VAT 10% (NĐ 220/2026), "
-                "(2) Tính lại qua Excel COM và chạy audit_boq_excel.py đạt 0 lỗi công thức."
+                f"Phương án chốt: {approved_plan}\n{COMMON_RULES}\n"
+                f"Kết quả Python Preflight cục bộ:\n{preflight_summary}\n\n"
+                "Nhiệm vụ: Cập nhật dự toán/TMĐT theo TT 36-38/2026, QĐ 646, bảo hiểm VAT 10%; chạy Python kiểm toán 0 lỗi."
             ),
         },
         {
             "role": "Technical Doc & Legal Engineer",
             "prompt": (
                 f"Dự án: {project_dir} ({domain} | {stage} | Tiêu chuẩn: {standards}).\n"
-                f"Phương án đã chốt: {approved_plan}\n"
-                "Nhiệm vụ: (1) Cập nhật Thuyết minh / Tờ trình (.docx/.pdf) giữ nguyên cấu trúc chuẩn, "
-                "(2) Đồng bộ tuyệt đối 0 đồng với bảng TMĐT/dự toán, "
-                "(3) Kiểm tra không còn văn bản hết hiệu lực (NĐ 10/2021, TT 11-13/2021, TCVN 5738:2021)."
+                f"Phương án chốt: {approved_plan}\n{COMMON_RULES}\n"
+                "Nhiệm vụ: Cập nhật Thuyết minh/Tờ trình (.docx/.pdf) khớp 0 đồng, gắn [CAN BO SUNG] nếu thiếu chứng từ/chữ ký."
             ),
         },
     ]
 
-phase("2. Thực Thi Song Song Các Bộ Môn (AI 1)")
-worker_results = await parallel(
-    tasks,
-    lambda t: agent(role=t["role"], prompt=t["prompt"], schema=WORKER_SCHEMA),
-)
-for res in worker_results:
-    log(f"[{res['role']}] {res['status']} | Outputs: {res['outputs']} | Số liệu: {res['key_numbers']}")
+phase("2. Thực Thi Tuần Tự Có Điểm Nối Tiếp (Tiết Kiệm Hạn Mức)")
+async def run_worker_with_ckpt(t):
+    rname = t["role"]
+    if rname in ckpt["workers"]:
+        log(f"[RESUME] Bỏ qua {rname} (đã có trong checkpoint)")
+        return ckpt["workers"][rname]
+    res = await agent(role=rname, prompt=t["prompt"], schema=WORKER_SCHEMA)
+    ckpt["workers"][rname] = res
+    save_ckpt()
+    log(f"[{rname}] {res['status']} | {res['key_numbers']}")
+    return res
 
-phase("3. Kiểm Toán Độc Lập 5 Lớp & Auto-Heal (AI 2 QA Auditor)")
-qa_prompt = (
-    f"Bạn là AI 2 — QA Auditor độc lập cho dự án {project_dir} ({domain} | {stage}).\n"
-    f"Kết quả từ 3 tác tử AI 1:\n{json.dumps(worker_results, ensure_ascii=False, indent=2)}\n\n"
-    "Hãy kiểm tra chéo 3 chiều (Bản vẽ CAD/PDF <-> Thuyết minh/Tờ trình <-> Dự toán Excel) theo đủ 5 lớp: "
-    "(1) Ground-Truth CAD, (2) Số học & Bẫy Excel, (3) Logic lời văn & Pháp quy, (4) Kỹ thuật/PCCC, (5) Trình bày TCVN. "
-    "Đếm chính xác red_count, orange_count, yellow_count và liệt kê findings."
-)
-qa_res = await agent(role="QA Auditor (AI 2)", prompt=qa_prompt, schema=QA_SCHEMA)
-log(f"QA Vòng 1: RED={qa_res['red_count']}, ORANGE={qa_res['orange_count']}, YELLOW={qa_res['yellow_count']} | {qa_res['verdict']}")
+async def _wrapped_flow():
+    worker_results = await pipeline(tasks, run_worker_with_ckpt)
 
-if qa_res["red_count"] > 0 or qa_res["orange_count"] > 0:
-    phase("3B. Auto-Heal Lỗi RED/ORANGE & Tái Kiểm")
-    fix_prompt = (
-        f"Sửa dứt điểm toàn bộ lỗi RED/ORANGE sau đây trên file nguồn dự án {project_dir} "
-        f"và đồng bộ lại Bản vẽ <-> Dự toán <-> Thuyết minh:\n"
-        f"{json.dumps(qa_res['findings'], ensure_ascii=False, indent=2)}"
-    )
-    fix_res = await agent(role="Auto-Heal Fixer (AI 1)", prompt=fix_prompt, schema=WORKER_SCHEMA)
-    log(f"Auto-Heal: {fix_res['status']} | {fix_res['outputs']}")
+    phase("3. Kiểm Toán Độc Lập 5 Lớp & Auto-Heal (Tối Đa 2 Vòng)")
+    qa_res = None
+    for heal_round in range(1, MAX_HEAL_ROUNDS + 1):
+        qa_prompt = (
+            f"Bạn là AI 2 — QA Auditor độc lập cho dự án {project_dir} ({domain} | {stage}).\n"
+            f"{COMMON_RULES}\n"
+            f"Kết quả tác tử AI 1:\n{json.dumps(worker_results, ensure_ascii=False, indent=2)}\n"
+            "Kiểm tra chéo 5 lớp, tách riêng p1_diff khỏi total_diff, gắn [CAN BO SUNG] cho mục thiếu."
+        )
+        qa_res = await agent(role=f"QA Auditor Vòng {heal_round}", prompt=qa_prompt, schema=QA_SCHEMA)
+        ckpt["qa_rounds"].append({"round": heal_round, "qa": qa_res})
+        save_ckpt()
+        log(f"QA Vòng {heal_round}: RED={qa_res['red_count']}, ORANGE={qa_res['orange_count']}, P1={qa_res['p1_diff']}, TỔNG={qa_res['total_diff']}")
 
-    qa_res = await agent(
-        role="QA Auditor Re-check (AI 2)",
-        prompt=f"Tái kiểm 5 lớp sau Auto-Heal cho {project_dir}. Fixer report: {json.dumps(fix_res, ensure_ascii=False)}",
-        schema=QA_SCHEMA,
-    )
-    log(f"QA Sau Sửa: RED={qa_res['red_count']}, ORANGE={qa_res['orange_count']}, YELLOW={qa_res['yellow_count']} | {qa_res['verdict']}")
+        if qa_res["red_count"] == 0 and qa_res["orange_count"] == 0:
+            break
+        if heal_round >= MAX_HEAL_ROUNDS:
+            log(f"Đạt giới hạn tối đa {MAX_HEAL_ROUNDS} vòng sửa — dừng để Kỹ sư xem xét.")
+            break
 
-phase("4. Tổng Hợp Trình Kỹ Sư Duyệt")
-final_package = {
-    "project_dir": project_dir,
-    "classification": f"{domain} | {stage} | {region}",
-    "worker_results": worker_results,
-    "qa_summary": qa_res,
-}
-print(json.dumps(final_package, ensure_ascii=False, indent=2))
+        fix_prompt = (
+            f"Vòng sửa {heal_round}/{MAX_HEAL_ROUNDS} cho {project_dir}.\n{COMMON_RULES}\n"
+            f"Sửa lỗi RED/ORANGE:\n{json.dumps(qa_res['findings'], ensure_ascii=False, indent=2)}"
+        )
+        fix_res = await agent(role=f"Auto-Heal Vòng {heal_round}", prompt=fix_prompt, schema=WORKER_SCHEMA)
+        ckpt["workers"][f"Auto-Heal_{heal_round}"] = fix_res
+        save_ckpt()
+
+    phase("4. Tổng Hợp Trình Kỹ Sư Duyệt")
+    print(json.dumps({
+        "project_dir": project_dir,
+        "classification": f"{domain} | {stage} | {region}",
+        "checkpoint": ckpt_path,
+        "preflight_summary": {
+            "excel_count": len(ckpt["preflight"].get("excel_audits", [])),
+            "ks_count": len(ckpt["preflight"].get("khao_sat_audits", [])),
+        },
+        "worker_results": worker_results,
+        "qa_summary": qa_res,
+    }, ensure_ascii=False, indent=2))
+
+asyncio.run(_wrapped_flow())

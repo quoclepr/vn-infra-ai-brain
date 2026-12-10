@@ -168,6 +168,12 @@ def init_project(project_dir: str, domain: str, stage: str, region: str):
 - **⛔ Cấm nhầm lẫn:** {', '.join(d_info['forbidden'])}
 - **Vùng chỉ đọc (Read-Only):** `01_MASTER/` (tuyệt đối không sửa đè hồ sơ gốc).
 - **Quy trình thực thi:** {' → '.join(s_info['steps'])}
+
+## QUY TẮC VẬN HÀNH & AN TOÀN HẠN MỨC (CẬP NHẬT 2026)
+- **Bảo vệ tệp gốc:** `01_MASTER/` luôn ở chế độ chỉ đọc; mọi sản phẩm AI/script ghi vào `02_DRAFT/`, chỉ chuyển sang `03_XUAT_BAN/` khi đạt QA Gate.
+- **Tiết kiệm AI credits:** ưu tiên chạy kiểm định Python cục bộ trước khi gọi mô hình AI; chạy tuần tự từng nhánh theo mặc định (không chạy 3 tác tử song song trừ khi bật cờ rõ ràng); khi dừng giữa chừng do hết credits/lỗi thì lưu tiến độ để nối tiếp đúng bước, tối đa 2 vòng sửa tự động.
+- **Chống suy diễn & tách lỗi:** tuyệt đối không tự bịa số liệu khảo sát, tọa độ, cao độ, đơn giá hay căn cứ pháp lý; mọi thông tin/chứng từ/chữ ký/dấu còn thiếu gắn `[CAN BO SUNG]`. Tách riêng tổng chênh lệch do lỗi `P1` khỏi tổng chênh lệch toàn bảng; giữ nguyên cấu trúc bảng gốc khi thẩm tra, tách sheet tính cước vận chuyển và kiểm soát chặt trần kinh phí.
+- **Hệ quy chiếu & pháp lý:** mặc định VN-2000 kinh tuyến trục `108°15'`, cao độ Hòn Dấu tại Khánh Hòa; đơn vị vẽ `mm` cho Dân dụng (`DD`), `m` cho `KS/GT/TL/HT/QH`, ghi rõ `mm` hoặc `m` cho Điện (`EL`). Đối chiếu quy chuẩn/văn bản hiệu lực năm 2026 (như `QCVN 41:2024/BGTVT`) và lưu ý mốc chuyển tiếp `QCVN 01:2026/BXD` từ `01/01/2027`.
 """
         with open(gemini_path, "w", encoding="utf-8") as f:
             f.write(gemini_md)
