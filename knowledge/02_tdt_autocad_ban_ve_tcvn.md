@@ -196,3 +196,19 @@
 7. **Công trình thoát nước & Công trình trên tuyến** (rãnh dọc, cống tròn/hộp, cầu, tường chắn, xử lý đất yếu).
 8. **Nút giao** (bình đồ vuốt nối, thiết kế đứng quy hoạch cao độ nút giao).
 9. **Tổ chức giao thông & An toàn giao thông** (bố trí biển báo, vạch sơn, hộ lan, cột Km/cọc H theo `QCVN 41:2024/BGTVT` + Bảng thống kê ATGT).
+
+
+---
+
+## 4. Quy Cách Pháp Lý & Thành Phần Hồ Sơ TKBVTC (`Khoản 2 Điều 37 NĐ 175/2024/NĐ-CP` & `TCVN 5671:2012`)
+
+1. **Đóng tập & Mã hóa bản vẽ:** Hồ sơ TKBVTC đóng thành tập, lập **Danh mục bản vẽ**, đánh số & ký hiệu rõ ràng theo chuyên ngành (`KT-01`, `KC-01`, `EL-01`, `HT-01`... hoặc dạng phân số `KT-1/18`). Khổ giấy bản vẽ là bội số A4 (`A4..A0`), thuyết minh khổ `A4`.
+2. **4 chức danh chuyên môn + Pháp nhân trên khung tên (`Khoản 2 Điều 37 NĐ 175/2024/NĐ-CP`):** Mọi bản vẽ phát hành chính thức bắt buộc có khung tên ghi đủ tên và chữ ký của:
+   - **Người trực tiếp thiết kế**
+   - **Người kiểm tra thiết kế**
+   - **Chủ trì thiết kế**
+   - **Chủ nhiệm thiết kế**
+   - Kèm **chữ ký người đại diện có thẩm quyền & đóng dấu tổ chức tư vấn thiết kế** (để trống ô chữ ký nếu ký tươi).
+3. **Vị trí đường dóng kích thước & Bảng tổng hợp (`TCVN 5671:2012`):**
+   - Đường dóng kích thước (`DIM`) đặt **phía trong nét vẽ tường rào** (trên tổng mặt bằng có tường rào) và **dọc phía ngoài nét vẽ tường chính ngôi nhà**.
+   - Bắt buộc có **các bảng tổng hợp phục vụ dự toán & thi công**: bảng thống kê cửa, bảng tổng hợp cấu kiện, bảng trang thiết bị, bảng vật liệu hoàn thiện; ký hiệu ngoài danh mục chuẩn phải có **bảng chú thích** ngay trên tờ bản vẽ.
