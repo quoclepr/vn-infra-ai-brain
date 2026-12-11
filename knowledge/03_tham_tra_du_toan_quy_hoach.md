@@ -129,3 +129,25 @@ Khi cần so sánh các phương án hướng tuyến, phương án tổ chức 
 | :--- | :--- | :--- | :--- | :---: |
 | 25/11/2026 | Khởi tạo từ bộ nhớ Claude & ChatGPT | Đóng gói quy trình TDT, QCVN 41:2024 và bộ quy tắc thẩm tra của đơn vị | Tách thành 2 AI (Thực thi & Kiểm tra độc lập 5 lớp), lưu thành plugin `vn-infra-consulting` `v1.1.0` kèm Dynamic Workflow khép vòng | `v1.0 → v1.1` |
 | 24/11/2026 | `DA-TEST-GT01` & `DA-TDT-02` (Antigravity) | Thiếu `git` trên PATH; tách phiên COM tạo thêm tiến trình `acad.exe`; lệnh `TT` mở modal dialog làm treo COM đồng bộ | Bổ sung fallback `snapshot_project.py`, cache `_CACHED_ACAD` và 5 công cụ Win32 điều khiển hộp thoại bất đồng bộ trong MCP `vn-infra-consulting_autocad` | `v1.1` |
+
+---
+
+# Quy Trình Chạy Dự Toán Mẫu Bắc Nam (`.xlsm` — BCKTKT 2026)
+
+> Lưu chuẩn cấu trúc & trình tự vận hành mẫu dự toán Bắc Nam (`108` sheets, `21` sheets hiển thị chính) để tái sử dụng nhất quán cho các hồ sơ BCKTKT (Dân dụng / Giao thông / Hạ tầng kỹ thuật).
+
+## 1. Danh mục 21 sheet hiển thị chính trong mẫu `.xlsm`
+- **Tổng hợp & Bìa:** `Bia du toan`, `TM`, `Config`, `Tong hop DT XDCT`, `THKP`, `DT Goi thau XD`, `DT Goi thau`, `TH_CPXD`.
+- **Chi tiết & Dự thầu:** `Du toan` (cấu trúc 16 cột: `TT | PLV | MDM | MHDG | TCV | DVT | KLDD | DGVL | DGVLP | DGNC | DGMTC | TTVL | TTVLP | TTNC | TTMTC | SL`), `Don gia chi tiet`, `Du thau`.
+- **Vật tư, Nhân công, Máy, Cước:** `Phan tich vat tu`, `Gia tri vat tu`, `GiaVua`, `CPVC_12`, `KSHT`, `Cuoc_10`, `LuongCNLM_TT10`, `Chiet tinh don gia may`, `Dau vao ca may`.
+
+## 2. Trình tự 7 bước chạy dự toán mẫu
+1. **Cấu hình đầu vào (`Config`, `LuongCNLM_TT10`, `Dau vao ca may`, `KSHT`):** Thiết lập vùng lương, đơn giá nhân công, giá nhiên liệu/ca máy và các hệ số điều kiện hiện trường.
+2. **Nhập công tác & diễn giải (`Du toan`):** Khai báo dòng phân nhóm hạng mục (`HM*`), mã định mức (`MDM`/`MHDG`), tên công việc (`TCV`), đơn vị tính (`DVT`), khối lượng (`KLDD`); dòng diễn giải kích thước đặt ngay dưới công tác tương ứng (chỉ điền cột nội dung, giữ trống `STT/MHDG/DVT/KLDD`).
+3. **Phân tích vật tư & vữa (`Phan tich vat tu`, `GiaVua`):** Chiết tách hao phí VL–NC–MTC theo định mức `TT 38/2026/TT-BXD` và tính cấp phối vữa.
+4. **Cước vận chuyển & giá vật tư (`Cuoc_10`, `CPVC_12`, `Gia tri vat tu`):** Nhập giá gốc vật tư theo công bố giá địa phương/báo giá, tính cước vận chuyển (tránh tính trùng với vật tư đã *"Đến chân công trình / Bao vận chuyển"*).
+5. **Chiết tính đơn giá (`Chiet tinh don gia may`, `Don gia chi tiet`, `Du thau`):** Tổng hợp đơn giá chi tiết `VL / NC / MTC` và liên kết sang bảng dự toán & dự thầu.
+6. **Tổng hợp kinh phí & Tổng mức (`THKP` → `Tong hop DT XDCT` / `TH_CPXD` / `DT Goi thau` → `TM` → `Bia du toan`):**
+   - Kiểm tra đúng bộ tỷ lệ theo loại công trình & `TT 36/2026/TT-BXD` (ví dụ Dân dụng sửa chữa: `C = 7,3%`, `TT = 2,5%`, `TL = 5,5%`, `GTGT = 8%` theo `NĐ 174/2025`, `LT = 1,1% × (1 + GTGT)`).
+   - Trình tự cộng: `T = VL + NC + MTC` → `GT = C + TT` → `Z = T + GT` → `TL` → `GXDTT = Z + TL` → `GTGT` → `GXDST` → `LT` → `TC = GXDST + LT`.
+7. **Kiểm toán & xuất hồ sơ:** Chạy Python kiểm tra công thức ngang/dọc, đơn vị `100m`/`100m³`, đối chiếu 3 chiều `Bia du toan ↔ TM ↔ THKP ↔ Du toan` (`0 đồng` sai lệch) trước khi xuất PDF.
