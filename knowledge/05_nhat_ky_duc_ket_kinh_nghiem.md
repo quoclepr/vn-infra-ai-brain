@@ -271,3 +271,10 @@
 
 117. **Khôi phục biến hộp thoại sau tự động hóa AutoCAD.** Không để FILEDIA/CMDDIA bằng 0 sau tác vụ; lưu giá trị đầu vào và khôi phục khi kết thúc hoặc lỗi. Core Console có thể dùng chung profile/registry với phiên GUI, nên việc thoát console không bảo đảm hộp thoại trở lại. Khi người dùng không mở được hộp thoại, kiểm trong phiên GUI đang mở và khôi phục FILEDIA=1, CMDDIA=1 nếu chúng đã bị tác vụ tắt; đọc lại xác nhận. Không sửa DWG để chữa lỗi thiết lập ứng dụng.
 
+
+
+### AM. Block lồng và tái sử dụng Layout CAD A3 — 14/12/2026
+
+118. **Chọn vùng bằng hộp bao có thể bỏ mất cả chi tiết trong block lồng.** Kiểm cây INSERT và extent sau biến đổi; nếu chi tiết hợp lệ lớn hơn vùng crop, xác định block nguồn rồi clone đủ cấu tạo. Trang không trắng và số lượng layout đúng chưa chứng minh đã lấy đủ bản vẽ. Các cấu tạo kế thừa vẫn cần kiểm lại vị trí trong ranh, móng và điều kiện đấu nối của phương án mới.
+119. **Clone layout chuẩn và giữ block khung/metadata đã kiểm.** Dùng API native để clone trang có page setup hợp lệ; cập nhật thuộc tính và AdjustAlignment trong block đang có. Viewport mô hình ở trang chưa kích hoạt có thể có Number=0: không dùng điều kiện Number<=1 để giữ nó khi thay hình, vì có thể chồng cả hình cũ lên mới. Kích hoạt và kiểm từng trang trước khi lưu.
+120. **Tách lỗi DIM khỏi hình học và tách bao mái khỏi kèo.** Đối chiếu Measurement, DIMLFAC, DIMSCALE, nội dung hiển thị và tỷ lệ viewport trước sửa; giữ hệ số riêng của chi tiết phóng hình. Bao ngoài diềm/sê nô có thể lớn hơn phần mái phủ và hệ kèo. Khi thu phần đua theo phương án đã chốt, truy đúng nhóm cấu kiện, kiểm các hình liên quan và tính khoảng cách tới từng cạnh ranh bằng tọa độ đã biến đổi; không thu nhỏ toàn bộ nhà.
