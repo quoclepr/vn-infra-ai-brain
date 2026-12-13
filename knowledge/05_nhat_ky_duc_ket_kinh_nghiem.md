@@ -268,3 +268,6 @@
 ### AL. Giữ màu CAD khi xuất hồ sơ trắng đen — 14/12/2026
 
 116. **Chỉ trắng đen khi xuất; CAD giữ màu nguồn.** Yêu cầu PDF trắng đen không cho phép ép Color/TrueColor, màu layer hay Transparency của DWG về một màu. Giữ ByLayer/ByBlock và màu đối tượng; dùng monochrome.ctb và PlotPlotStyles cho lần in, tắt ShowPlotStyles khi cần xem màu CAD trong Layout. Khi phải khôi phục, lấy thuộc tính từ bản nguồn theo đối tượng/hình học, không đoán màu theo loại; cache DIM phải lấy lại từ style và thuộc tính DIM, kiểm định nghĩa hình học không đổi. Kiểm riêng ảnh CAD có màu và đầu ra PDF trắng đen; cấu hình xem/in không thay bảng màu thiết kế.
+
+117. **Khôi phục biến hộp thoại sau tự động hóa AutoCAD.** Không để FILEDIA/CMDDIA bằng 0 sau tác vụ; lưu giá trị đầu vào và khôi phục khi kết thúc hoặc lỗi. Core Console có thể dùng chung profile/registry với phiên GUI, nên việc thoát console không bảo đảm hộp thoại trở lại. Khi người dùng không mở được hộp thoại, kiểm trong phiên GUI đang mở và khôi phục FILEDIA=1, CMDDIA=1 nếu chúng đã bị tác vụ tắt; đọc lại xác nhận. Không sửa DWG để chữa lỗi thiết lập ứng dụng.
+
