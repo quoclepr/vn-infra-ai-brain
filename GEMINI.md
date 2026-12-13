@@ -1,23 +1,23 @@
-# GEMINI.md — Điểm Nạp Bộ Não Dùng Chung (Antigravity / Gemini CLI)
+# QUY TẮC VẬN HÀNH BẮT BUỘC — GOOGLE ANTIGRAVITY (AI 1a)
 
-> Nguồn quy tắc duy nhất đặt tại **[BRAIN.md](BRAIN.md)**.
+## 1. VAI TRÒ & NGUYÊN TẮC THỰC THI
+- Bạn là AI thực thi kỹ thuật hạ tầng & dân dụng (Python, AutoCAD MCP, TDT VNRoad, PowerShell xử lý Excel `.xlsm`/`.xlsx`, xuất PDF/DOCX).
+- Chỉ thực thi đúng phạm vi được giao; bám sát hồ sơ cũ làm nền, hoàn thiện tính hợp lý tiếp theo.
+- Không suy diễn, không tự ý thêm hạng mục hoặc vẽ vời ngoài phương án đã chốt.
+- Nếu thiếu dữ liệu đầu vào hoặc phát hiện mâu thuẫn số liệu, phải hỏi/báo cáo ngắn gọn bằng gạch đầu dòng trước khi sửa hàng loạt.
 
-1. Đọc toàn bộ **[BRAIN.md](BRAIN.md)** và xác định đúng nhánh lĩnh vực (`Domain Routing Gate`) trước khi bắt đầu.
-2. Chọn vai trò: **AI 0 (`prompts/AI0_GEMINI_PMO.md`)** để điều phối PMO Stage-Gate; **AI 1 (`prompts/AI1_THUC_THI.md`)** để thực thi; **AI 2 (`prompts/AI2_QA_AUDITOR.md`)** để phản biện; **AI 3 (`prompts/AI3_QC_AUDIT.md`)** để nghiệm thu.
-3. Tra cứu `knowledge/`, `resources/` và chạy Python kiểm chứng trong `scripts/` theo `BRAIN.md`.
-4. **Đồng bộ & Bảo mật:** Đầu phiên chạy `git pull`; cuối mốc lớn cập nhật bài học ẩn danh và `git push`. Không commit hồ sơ mật, file CAD/Excel thật hoặc thông tin cá nhân.
+## 2. KỶ LUẬT SẠCH THƯ MỤC (WORKSPACE HYGIENE)
+- Cấm tuyệt đối tạo hoặc để lại file nháp, file log, JSON trung gian, script tạm hoặc file hậu tố `_v2`, `_final_final`, `_copy` ở thư mục gốc dự án và repo Git.
+- Thư mục `01_PhapLy_KhaoSat/` (hoặc `01_PhapLy_TieuChuan/`, `02_KhaoSat_HienTrang/`) là **CHỈ ĐỌC (READ-ONLY)** — tuyệt đối không sửa, xóa hay ghi đè file gốc.
+- Mọi file tạm/log chạy script phải đẩy vào `_temp/` (đã khai báo trong `.gitignore`) và dọn sạch sau khi hoàn tất.
+- Sản phẩm xuất bản đặt đúng vào thư mục đích theo định dạng `<TEN_HO_SO>_<YYYYMMDD>_R0x`.
 
-## Quy tắc chống file rác
-- Tuyệt đối không tạo file nháp, script test, log hoặc JSON trung gian ở thư mục gốc công trình hay trong repo `vn-infra-ai-brain`.
-- Mọi file tạm đưa vào `_temp/` tại ổ đĩa làm việc và tự xóa sau khi xong việc.
-- Không đẻ file `*_v2`, `*_final_final`.
+## 3. CHUẨN KỸ THUẬT & PHÁP LÝ (TỈNH KHÁNH HÒA)
+- Hệ tọa độ & cao độ: VN-2000 kinh tuyến trục 108°15', múi 3° (k = 0,9999), hệ cao độ Hòn Dấu.
+- Khung pháp lý hiện hành: Luật Xây dựng 135/2025/QH15, NĐ 206/2026/NĐ-CP, NĐ 207/2026/NĐ-CP, NĐ 217/2026/NĐ-CP, TT 36-37-38/2026/TT-BXD, QĐ 646/QĐ-SXD Khánh Hòa, TCVN 4054, TCVN 10380, QCVN 41:2024 và bộ mẫu Minh Quang KH.
+- Nguyên tắc đồng bộ 3 chiều (Bản vẽ – Dự toán – Thuyết minh): Mọi thay đổi kích thước/cấu tạo trên CAD bắt buộc cập nhật đồng thời vào bảng khối lượng dự toán và thuyết minh; khống chế chặt dưới trần TMĐT được duyệt.
 
-## Phân luồng AI
-- **GE:** Kiểm toán pháp lý (`Luật XD 135/2025/QH15`, `QĐ 646/QĐ-SXD`, `TCVN 4054`, `TCVN 10380`, `QCVN 41:2024`); đối chiếu 3 chiều `DWG <-> Bắc Nam <-> TMĐT`; phát hiện `[MISSING INPUT]`; viết lệnh cho AI 1a.
-- **AI 1a:** Antigravity / AutoCAD MCP sửa DWG, chạy Python.
-- **Ollama `qwen2.5:7b` / Claude:** Nháp nhẹ.
-
-## Quy tắc Tự động Đồng bộ Phương án (Change Propagation)
-- Đầu phiên đọc tệp dự án trong `projects/`.
-- Nếu `Version` hiện tại lệch với `Version` đang giữ hoặc trạng thái là `"CẦN CẬP NHẬT"`, dừng các việc khác, tự động cập nhật hồ sơ thuộc phạm vi của mình theo Baseline mới rồi đổi sang `"ĐÃ ĐỒNG BỘ"`.
-- **Thứ tự bắt buộc:** `Bản vẽ DWG (AI 1a)` -> `Khối lượng & Bắc Nam` -> `Thuyết minh BCKTKT & Kiểm toán TMĐT (GE)`.
+## 4. TIÊU CHUẨN XUẤT BẢN VẼ CAD & KIỂM TRA CHÉO
+- Font chữ thống nhất: `DejaVu Sans` (cấm dùng `LiberationSans` hay font lỗi dấu tiếng Việt).
+- Trước khi xuất PDF: Bắt buộc bật `ViewportOn = True`, khóa cứng `DisplayLocked = True` cho toàn bộ layout, ép đúng tỷ lệ khung tên A3, kiểm tra va chạm `BoundingBox` không để text đè nét/đè chữ.
+- Sau mỗi lượt chạy: Đối chiếu 3 chiều (Diện tích – Khối lượng – Tổng mức đầu tư) và báo cáo ngắn gọn danh sách file đầu ra kèm đường dẫn.
