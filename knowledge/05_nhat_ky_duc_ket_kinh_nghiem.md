@@ -256,3 +256,10 @@
 ### AJ. Bảo toàn cung bo khi chuyển bản vẽ khảo sát — bổ sung 11/12/2026
 
 112. **Polyline khảo sát phải giữ cả đỉnh và bulge.** Khi đưa đường hiện trạng từ CAD vào tổng mặt bằng bằng phép quay/tịnh tiến và đổi đơn vị đồng dạng, sao chép `xyb` cùng trạng thái đóng/mở; không chỉ lấy `xy` rồi nối thẳng. Đối chiếu hệ số bulge và điểm sau biến đổi với nguồn, kiểm cung bo ở nút giao trên ảnh native. Sai khác cung–dây có thể lớn dù mọi tọa độ đỉnh đều khớp. Trụ cổng là dữ liệu định vị; khoảng cách điểm đo không tự trở thành thông thủy. Khi thể hiện cổng, mở khoảng rào tương ứng và kiểm không còn nét rào chạy xuyên ô cổng.
+
+
+### AK. Viewport chưa kích hoạt, XREF native và bảo toàn đối tượng khi làm sạch CAD — 14/12/2026
+
+113. **Không kết luận viewport tắt chỉ từ ID/status = 0 trong DXF của Layout chưa kích hoạt.** Đã gặp bản DWG mở/in được nhưng xuất DXF sau mở lại chỉ giữ ID/status dương ở các Layout vừa kích hoạt; các Layout khác có giá trị 0. Phải kích hoạt từng Layout trong AutoCAD rồi đọc `Viewport.On`, `Locked` và tỷ lệ, đồng thời kiểm bản in. Không xóa/tạo lại camera hàng loạt chỉ dựa trên chỉ dấu DXF này. Đặt viewport nổi trên layer không in, main paper viewport trên layer 0.
+114. **XREF phải kiểm nạp native sau lần lưu cuối, không chỉ đọc tên/path trong DXF.** Đã gặp DXF ghi đủ đường dẫn tương đối và INSERT nhưng native AUDIT xóa các INSERT do BTR invalid. Sau sửa cấu trúc, attach XREF bằng API/lệnh AutoCAD gốc, kiểm trạng thái `Resolved`, số tham chiếu và scale Paper 1:1; mở lại cả cặp DWG ở thư mục khác và kiểm PDF. Không tiếp tục serialize DXF đã nạp XREF như thể đó là một block thường.
+115. **Importer không bảo đảm giữ mọi kiểu đối tượng hay dữ liệu liên kết động.** Đếm từng loại trước/sau; đối tượng MLINE cần giữ cả vertex và MLINESTYLE; OLE có thể không hỗ trợ copy. Kiểm payload và hộp bao trước khi phục hồi OLE rỗng; không chèn lại bản ghi hỏng chỉ để làm số đếm khớp. So sánh tọa độ phải chuẩn hóa giá trị mặc định DXF (thuộc tính vắng và 0 có thể tương đương), nhưng vẫn báo rõ các liên kết động/associativity không được bảo toàn. Bản in hợp lệ không tự chứng minh cấu trúc liên kết đã được khôi phục.
