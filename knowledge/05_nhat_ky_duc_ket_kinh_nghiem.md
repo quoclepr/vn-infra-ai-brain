@@ -307,3 +307,6 @@
 - Đọc PDF Excel sau xuất để phát hiện ô tiền hiện #### do độ rộng/định dạng. Định dạng số chịu ảnh hưởng locale; tách kiểm giá trị tính thật với cách hiển thị và không làm tròn dữ liệu chỉ để vừa cột.
 - Khi lưu DWG qua API gặp eFilerError, không coi tệp đã ghi là hợp lệ chỉ vì có dung lượng. Với database đang mở, dùng luồng QSAVE native phù hợp, AUDIT và mở lại trước xuất PDF; luôn giữ nguồn gốc.
 - Khi công cụ/phiên làm việc khởi tạo lại, kiểm trạng thái tác vụ đã giao. Trạng thái pending_init không phải đang xử lý; kích hoạt lại tác vụ trước khi tiếp tục chờ kết quả.
+
+- Khi nạp Excel bằng Value2, cột ID/handle dạng chuỗi nhiều chữ số và dấu phẩy phải đặt kiểu Text trước khi ghi; nếu bị tự đổi thành số thì khôi phục từ dữ liệu nguồn, không chỉ đổi định dạng sau. Kiểm cả PDF cột tham chiếu.
+- Khi kiểm XLSM mẫu lớn bằng openpyxl read_only, giới hạn iter_rows theo vùng dữ liệu do payload xác định; không tin max_row/max_column khi mẫu đã định dạng cả cột hoặc cả sheet, tránh quét hàng triệu ô rỗng.
