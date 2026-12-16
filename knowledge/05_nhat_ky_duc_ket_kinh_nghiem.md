@@ -310,3 +310,11 @@
 
 - Khi nạp Excel bằng Value2, cột ID/handle dạng chuỗi nhiều chữ số và dấu phẩy phải đặt kiểu Text trước khi ghi; nếu bị tự đổi thành số thì khôi phục từ dữ liệu nguồn, không chỉ đổi định dạng sau. Kiểm cả PDF cột tham chiếu.
 - Khi kiểm XLSM mẫu lớn bằng openpyxl read_only, giới hạn iter_rows theo vùng dữ liệu do payload xác định; không tin max_row/max_column khi mẫu đã định dạng cả cột hoặc cả sheet, tránh quét hàng triệu ô rỗng.
+
+### 2026-12-16 – Khắc phục & phòng ngừa lỗi khởi động Dự toán Bắc Nam (`0x800401E3 MK_E_UNAVAILABLE`)
+- **Nguyên nhân gốc:** Lỗi `Operation unavailable (0x800401E3 / MK_E_UNAVAILABLE)` xảy ra khi phần mềm gọi `GetActiveObject("Excel.Application")` qua Running Object Table (ROT) nhưng (1) có tiến trình `EXCEL.EXE` chạy ngầm bị treo hoặc chạy lệch mức quyền (Administrator vs User chuẩn / UIPI), hoặc (2) chưa có phiên Excel sạch đăng ký vào ROT cùng mức quyền.
+- **Quy trình khóa khởi động chuẩn cho lần sau:**
+  1. Dọn sạch mọi tiến trình `DTBN.exe` và `EXCEL.EXE` treo (nếu có tiến trình `EXCEL.EXE` ở quyền Administrator thì phải chạy `taskkill /F /IM EXCEL.EXE` bằng quyền Admin / `Run as administrator` trên tệp batch khởi động).
+  2. Giữ cả `DTBN.exe` và `EXCEL.EXE` ở **cùng mức quyền User chuẩn** (tắt `Run as administrator` trong Properties/Compatibility).
+  3. Mở trước 1 phiên `EXCEL.EXE` sạch (~2–3 giây để đăng ký vào ROT) rồi mới khởi chạy `DTBN.exe` (đóng gói sẵn qua batch script khởi động 1 chạm).
+- **Bẫy kỹ thuật thêm cho workbook Bắc Nam `.xlsm`:** Không dùng `openpyxl.save()` ghi đè file `.xlsm` 114 sheet của Bắc Nam (sẽ làm hỏng cấu trúc VBA/XML); luôn chỉnh sửa trực tiếp qua Excel COM (`win32com.client`), đảm bảo điền `0` cho cột VLP của các công tác `TT` để `COUNT()` khớp tổng số công tác (tránh lỗi `#VALUE!` dây chuyền ở `THKP`/`Tong hop DT XDCT`), và mở rộng cột tiền `THKP!F` trước khi xuất PDF để tránh `####`.
