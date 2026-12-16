@@ -318,3 +318,8 @@
   2. Giữ cả `DTBN.exe` và `EXCEL.EXE` ở **cùng mức quyền User chuẩn** (tắt `Run as administrator` trong Properties/Compatibility).
   3. Mở trước 1 phiên `EXCEL.EXE` sạch (~2–3 giây để đăng ký vào ROT) rồi mới khởi chạy `DTBN.exe` (đóng gói sẵn qua batch script khởi động 1 chạm).
 - **Bẫy kỹ thuật thêm cho workbook Bắc Nam `.xlsm`:** Không dùng `openpyxl.save()` ghi đè file `.xlsm` 114 sheet của Bắc Nam (sẽ làm hỏng cấu trúc VBA/XML); luôn chỉnh sửa trực tiếp qua Excel COM (`win32com.client`), đảm bảo điền `0` cho cột VLP của các công tác `TT` để `COUNT()` khớp tổng số công tác (tránh lỗi `#VALUE!` dây chuyền ở `THKP`/`Tong hop DT XDCT`), và mở rộng cột tiền `THKP!F` trước khi xuất PDF để tránh `####`.
+- **Bẫy `ArrayFormula` & liên kết ngoài trên `Du toan` / `CPVC_12`:**
+  - Khi sao chép sheet hoặc chèn công thức cộng dồn trên `Du toan`, Excel COM có thể lưu dạng `ArrayFormula` trả về `0`; phải ghi lại công thức chuẩn (`Formula`, không phải `FormulaArray`) rồi `CalculateFullRebuild()`.
+  - Với bảng `Chi tiet thep` đặt ngoài file, không để link `[1]Chi tiet thep!` bị đứt và kiểm đúng cột khối lượng thiết kế (tránh trỏ nhầm cột chênh lệch).
+  - Trên sheet `CPVC_12`, chỉ tính cước cho nhóm vật tư thực sự vận chuyển; các vật tư mua tại chân công trình/không vận chuyển chỉ nhập giá gốc tại cột giá nguồn, ẩn dòng (`Row.Hidden = True`) trên bảng cước để bản in PDF gọn sạch.
+- **Xuất PDF hàng loạt layout AutoCAD bằng `accoreconsole.exe`:** Luôn chuyển `CTAB` sang một Layout (không để ở `Model`) trước khi chạy `-EXPORT _PDF _All`, và đặt tệp nguồn/đích trong đường dẫn không chứa dấu cách để tránh lỗi cắt chuỗi tham số.
