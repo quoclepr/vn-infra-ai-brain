@@ -323,3 +323,9 @@
   - Với bảng `Chi tiet thep` đặt ngoài file, không để link `[1]Chi tiet thep!` bị đứt và kiểm đúng cột khối lượng thiết kế (tránh trỏ nhầm cột chênh lệch).
   - Trên sheet `CPVC_12`, chỉ tính cước cho nhóm vật tư thực sự vận chuyển; các vật tư mua tại chân công trình/không vận chuyển chỉ nhập giá gốc tại cột giá nguồn, ẩn dòng (`Row.Hidden = True`) trên bảng cước để bản in PDF gọn sạch.
 - **Xuất PDF hàng loạt layout AutoCAD bằng `accoreconsole.exe`:** Luôn chuyển `CTAB` sang một Layout (không để ở `Model`) trước khi chạy `-EXPORT _PDF _All`, và đặt tệp nguồn/đích trong đường dẫn không chứa dấu cách để tránh lỗi cắt chuỗi tham số.
+
+### 2026-12-18 – Mô hình tiết kiệm AI credits / quota khi vận hành
+- **Nguyên tắc phân tầng công việc:**
+  1. **Tác vụ cơ học & tính toán nặng (0 credits):** Bóc khối lượng, kiểm toán 0 đồng Excel COM, xuất PDF (`accoreconsole.exe` / Excel / Word COM), ghép Bookmark, đóng gói ZIP luôn chạy bằng **script Python / AutoLISP cục bộ**; dùng chế độ batch (`Range.Formula = 2D array`, `PrintCommunication = False`) để tránh treo/timeout lặp lại.
+  2. **Phân cấp model hợp lý:** Việc nhẹ (tóm tắt, sửa chữ, chạy lệnh đơn giản) dùng model nhẹ (`Flash` / `Flash-Lite` / Local AI qua Ollama); việc nặng (thẩm tra đa bộ môn, đối chiếu 3 chiều phức tạp) để dành cho model chính hoặc khi quota mới reset.
+  3. **Phối hợp miễn phí ngoài luồng:** Tận dụng **Gemini Web / Google AI Studio** cho bước đọc PDF kiểm tra chéo (AI 2 QA Auditor) và lưu trữ tri thức dùng chung trên Google Drive / GitHub để không phải đọc lại hồ sơ dài nhiều lần.
