@@ -335,3 +335,10 @@
 - Xref con thiếu không đồng nghĩa thiếu nền: kiểm hình học đã chép trong Model và block lồng trước khi kết luận hoặc ghép nền khác. Giữ tọa độ gốc.
 - Tile ảnh HTTP 200 có thể chỉ là ô báo không có dữ liệu. Xem ảnh thật trước khi đọc vạch; lưu đúng phép chiếu và quy ước bộ 7 tham số. Không lấy diện tích hộp bao thay diện tích sơn khi chưa đọc rõ từng thanh.
 - Excel không lỗi chưa bảo đảm PDF đủ số liệu. Sau FullRebuild cần kiểm hàng VAT/sau thuế bị ẩn, vùng in, khổ giấy và ảnh render từng trang; không dùng IFERROR để che công thức chết.
+
+
+### 2026-12-18 — Nguồn hình học CAD và ngưỡng tính phí khi mở rộng tuyến
+- Khi bản lưu trữ cũ khác CAD phiên bản đã duyệt, ưu tiên nguồn CAD được người dùng xác nhận; kiểm trực tiếp đỉnh WCS/đơn vị và đối chiếu hình học trước khi đo bóc. Không dịch/xoay cho khớp ảnh.
+- Khi bổ sung phạm vi làm chi phí vượt ngưỡng bảng tỷ lệ, tra lại đúng nhóm công trình và nội suy theo bảng; không giữ nguyên tỷ lệ từ phiên bản trước.
+- Khối lượng liên kết giữa các sheet cần ROUND theo số chữ số công bố trước khi nhân đơn giá; kiểm lại native recalculation, cache đã lưu, đối soát và PDF.
+- Khi đóng gói bản mới, so SHA256 các bản cũ, kiểm CRC và SHA256 từng tệp trong ZIP; ghi điểm cần khảo sát vào cả thuyết minh và bản vẽ, không biến ảnh mờ thành hiện trạng xác nhận.
