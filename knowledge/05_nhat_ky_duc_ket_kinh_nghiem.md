@@ -329,3 +329,9 @@
   1. **Tác vụ cơ học & tính toán nặng (0 credits):** Bóc khối lượng, kiểm toán 0 đồng Excel COM, xuất PDF (`accoreconsole.exe` / Excel / Word COM), ghép Bookmark, đóng gói ZIP luôn chạy bằng **script Python / AutoLISP cục bộ**; dùng chế độ batch (`Range.Formula = 2D array`, `PrintCommunication = False`) để tránh treo/timeout lặp lại.
   2. **Phân cấp model hợp lý:** Việc nhẹ (tóm tắt, sửa chữ, chạy lệnh đơn giản) dùng model nhẹ (`Flash` / `Flash-Lite` / Local AI qua Ollama); việc nặng (thẩm tra đa bộ môn, đối chiếu 3 chiều phức tạp) để dành cho model chính hoặc khi quota mới reset.
   3. **Phối hợp miễn phí ngoài luồng:** Tận dụng **Gemini Web / Google AI Studio** cho bước đọc PDF kiểm tra chéo (AI 2 QA Auditor) và lưu trữ tri thức dùng chung trên Google Drive / GitHub để không phải đọc lại hồ sơ dài nhiều lần.
+
+
+## 2026-12-18 — Kiểm nền CAD, ảnh vệ tinh và bản in Excel (ẩn danh)
+- Xref con thiếu không đồng nghĩa thiếu nền: kiểm hình học đã chép trong Model và block lồng trước khi kết luận hoặc ghép nền khác. Giữ tọa độ gốc.
+- Tile ảnh HTTP 200 có thể chỉ là ô báo không có dữ liệu. Xem ảnh thật trước khi đọc vạch; lưu đúng phép chiếu và quy ước bộ 7 tham số. Không lấy diện tích hộp bao thay diện tích sơn khi chưa đọc rõ từng thanh.
+- Excel không lỗi chưa bảo đảm PDF đủ số liệu. Sau FullRebuild cần kiểm hàng VAT/sau thuế bị ẩn, vùng in, khổ giấy và ảnh render từng trang; không dùng IFERROR để che công thức chết.
