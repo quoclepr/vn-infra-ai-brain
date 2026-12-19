@@ -350,3 +350,7 @@
 - Hatch và đường viền cùng một mặt sơn chỉ tính một lần. Đối tượng đặt nhầm layer vẫn cần rà theo vị trí/hình thật; không tự coi mọi hatch ngoài layer sơn là khối lượng mới.
 - Dự phòng chỉ điều chỉnh theo phạm vi được chấp thuận, duy trì công thức và số tiền dương; không tự bỏ biển có chức năng an toàn để đạt trần. Kiểm tra riêng chi phí trước dự phòng và liên kết ở thư mục bàn giao.
 - Ô in #### có thể không phải lỗi công thức Excel. Kiểm số đã lưu, nội dung hiển thị và PDF sau khi đổi khối lượng; sửa định dạng/độ rộng, không giảm độ chính xác tính tiền để che lỗi.
+
+
+### 2026-12-19 — Trả lại phiên AutoCAD sau tự động hóa
+- Bắt buộc ghi trạng thái trước khi chạy và khôi phục giao diện/biến hệ thống sau hoàn tất, lỗi hoặc hủy. FILEDIA=0 có thể tồn tại trong phiên CAD thật và làm người dùng mất hộp thoại mở/lưu. Kiểm tra lại thay vì mặc định rằng xử lý nền không ảnh hưởng phiên đang dùng. Không đóng bản vẽ chưa lưu hoặc đặt lại sở thích không có bản ghi. Quy tắc chính được bổ sung vào BRAIN.md.

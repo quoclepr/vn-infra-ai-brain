@@ -43,6 +43,14 @@ Trước khi đọc tiêu chuẩn hoặc xuất sản phẩm, mọi AI **BẮT B
 
 ---
 
+6. **BẮT BUỘC TRẢ AUTOCAD VỀ THAO TÁC BÌNH THƯỜNG SAU KHI LÀM:**
+   - Trước khi tự động hóa, ghi trạng thái cửa sổ/bản vẽ đang dùng, lệnh đang chạy và các biến hệ thống sẽ thay đổi. Ưu tiên xử lý nền trên bản sao, tránh chiếm phiên CAD của người dùng.
+   - Sau khi hoàn tất, khi lỗi hoặc khi dừng: thoát lệnh do AI khởi chạy, bỏ chọn đối tượng do AI chọn, khôi phục các biến đã thay đổi về trạng thái trước khi chạy; đặc biệt FILEDIA, CMDDIA, CMDECHO, NOMUTT, EXPERT và các chế độ bắt điểm/hiển thị đã can thiệp.
+   - Khi bàn giao thao tác thông thường, không để FILEDIA=0 làm mất hộp thoại mở/lưu tệp; nếu không có cấu hình trước đó được xác nhận thì trả FILEDIA=1. Không đặt lại hàng loạt sở thích người dùng khi chưa có căn cứ.
+   - Trả cửa sổ CAD tương tác được cho người dùng, đúng bản vẽ và góc nhìn đang làm khi có trạng thái gốc. Không để CAD ẩn, kẹt lệnh, khóa nhập hoặc chế độ script. Kiểm tra trạng thái sau khôi phục rồi mới báo xong.
+   - Không đóng bản vẽ chưa lưu, không tự lưu đè, không UNDO hoặc xóa thay đổi của người dùng để thực hiện việc khôi phục giao diện.
+
+
 ## QUY TẮC VẬN HÀNH & AN TOÀN HẠN MỨC (CẬP NHẬT 2026)
 - **Bảo vệ tệp gốc:** `01_MASTER/` luôn ở chế độ chỉ đọc; mọi sản phẩm AI/script ghi vào `02_DRAFT/`, chỉ chuyển sang `03_XUAT_BAN/` khi đạt QA Gate.
 - **Tiết kiệm AI credits:** ưu tiên chạy kiểm định Python cục bộ trước khi gọi mô hình AI; chạy tuần tự từng nhánh theo mặc định (không chạy 3 tác tử song song trừ khi bật cờ rõ ràng); khi dừng giữa chừng do hết credits/lỗi thì lưu tiến độ để nối tiếp đúng bước, tối đa 2 vòng sửa tự động.
