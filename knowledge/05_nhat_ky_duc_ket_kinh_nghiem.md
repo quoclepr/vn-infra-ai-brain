@@ -342,3 +342,11 @@
 - Khi bổ sung phạm vi làm chi phí vượt ngưỡng bảng tỷ lệ, tra lại đúng nhóm công trình và nội suy theo bảng; không giữ nguyên tỷ lệ từ phiên bản trước.
 - Khối lượng liên kết giữa các sheet cần ROUND theo số chữ số công bố trước khi nhân đơn giá; kiểm lại native recalculation, cache đã lưu, đối soát và PDF.
 - Khi đóng gói bản mới, so SHA256 các bản cũ, kiểm CRC và SHA256 từng tệp trong ZIP; ghi điểm cần khảo sát vào cả thuyết minh và bản vẽ, không biến ảnh mờ thành hiện trạng xác nhận.
+
+
+### 2026-12-19 — Đo lại vạch sơn từ CAD chỉnh sửa và kiểm tra bản giao
+- Sao chép đối tượng CAD có thể giữ nguyên ID và diện tích XDATA cũ. Tính lại theo hình hiện hành, giữ cung bulge, truy vết bằng handle và phạm vi tuyến; không dùng lại diện tích nhãn làm kết quả.
+- Lấy hợp hình trong từng màu chưa loại được giao giữa hai màu. Kiểm riêng phần giao và ghi rõ quy tắc lớp hoàn thiện được tính; không tự áp quy tắc một lớp nếu hợp đồng yêu cầu nhiều lớp khác nhau.
+- Hatch và đường viền cùng một mặt sơn chỉ tính một lần. Đối tượng đặt nhầm layer vẫn cần rà theo vị trí/hình thật; không tự coi mọi hatch ngoài layer sơn là khối lượng mới.
+- Dự phòng chỉ điều chỉnh theo phạm vi được chấp thuận, duy trì công thức và số tiền dương; không tự bỏ biển có chức năng an toàn để đạt trần. Kiểm tra riêng chi phí trước dự phòng và liên kết ở thư mục bàn giao.
+- Ô in #### có thể không phải lỗi công thức Excel. Kiểm số đã lưu, nội dung hiển thị và PDF sau khi đổi khối lượng; sửa định dạng/độ rộng, không giảm độ chính xác tính tiền để che lỗi.
